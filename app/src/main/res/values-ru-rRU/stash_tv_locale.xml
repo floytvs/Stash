@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="cast_speaker_failing">Колонка не смогла воспроизвести эти треки. Проверьте, что оба устройства подключены к одной сети Wi-Fi, и повторите попытку.</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_library">Медиатека</string>
+    <string name="nav_search">Поиск</string>
+    <string name="nav_sync">Синхронизация</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="music_page_artist_not_found">Исполнитель не найден</string>
+    <string name="music_page_album_not_found">Альбом не найден</string>
+    <string name="music_page_looking_artist">Ищем исполнителя…</string>
+    <string name="music_page_looking_album">Ищем альбом…</string>
+    <string name="tv_now_playing">Сейчас играет</string>
+</resources>
