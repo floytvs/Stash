@@ -17,7 +17,7 @@ jobs:
           name: Stash-TV-test-armeabi-v7a
           path: incoming
           repository: floytvs/Stash
-          run-id: 51992463894
+          run-id: 52009808750
           github-token: ${{ github.token }}
       - name: Verify and prepare exact ARM32 APK
         run: |
@@ -36,8 +36,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create tv-qa-20261227 release-files/* \
+          gh release create tv-qa-20261227-2 release-files/* \
             --repo floytvs/Stash \
-            --target ab0845e7c3ce494c4831c2bd10aef2d15a3a3d2c \
+            --target 610525f656d4929e0bf9c36d69b65b48dc920d4d \
             --prerelease --title "Stash TV · ARM32 test build" \
-            --notes "Unofficial Android TV QA build from the fork. Exact source: https://github.com/floytvs/Stash/tree/ab0845e7c3ce494c4831c2bd10aef2d15a3a3d2c (GPL-3.0). Built by Actions run 51992463894, not an upstream Stash release. ARMv7/32-bit. Includes the recent-downloads D-pad fix; that fix still needs physical TV testing. Test signing certificate; installation over another signature may fail. Use only sources and accounts you are authorized to access."
+            --notes "Unofficial Android TV QA build from the fork. Exact source: https://github.com/floytvs/Stash/tree/610525f656d4929e0bf9c36d69b65b48dc920d4d (GPL-3.0). Built by Actions run 52009808750, not an upstream Stash release. ARMv7/32-bit. Includes expanded artwork layout and readable remote focus; changes still need physical TV testing. Test signing certificate; installation over another signature may fail. Use only sources and accounts you are authorized to access."
