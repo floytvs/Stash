@@ -10,14 +10,31 @@ jobs:
   publish:
     if: github.repository == 'floytvs/Stash'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     steps:
+      - name: Confirm exact source workflow passed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 80); do
+            result="$(gh api repos/floytvs/Stash/actions/runs/52021640294 --jq '[.head_sha, .status, (.conclusion // "pending")] | join(" ")')"
+            read -r head status conclusion <<< "$result"
+            test "$head" = f354b72803c2d5178a0fce7769403d360ea4cce4
+            if test "$status" = completed; then
+              test "$conclusion" = success
+              break
+            fi
+            sleep 30
+          done
+          test "$status" = completed
+          test "$conclusion" = success
       - uses: actions/download-artifact@v4
         with:
           name: Stash-TV-test-armeabi-v7a
           path: incoming
           repository: floytvs/Stash
-          run-id: 52009808750
+          run-id: 52021640294
           github-token: ${{ github.token }}
       - name: Verify and prepare exact ARM32 APK
         run: |
@@ -27,17 +44,19 @@ jobs:
           mkdir -p release-files
           cp "${apks[0]}" release-files/Stash-TV-ARM32.apk
           unzip -tq release-files/Stash-TV-ARM32.apk
-          unzip -Z1 release-files/Stash-TV-ARM32.apk | grep -q '^lib/armeabi-v7a/'
+          test "$(unzip -Z1 release-files/Stash-TV-ARM32.apk | awk -F/ '/^lib\/[^/]+\/.*\.so$/ {print $2}' | sort -u)" = armeabi-v7a
           tools="$(find "${ANDROID_HOME}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
-          "${tools}/apksigner" verify --verbose --print-certs release-files/Stash-TV-ARM32.apk
+          "${tools}/apksigner" verify --verbose --print-certs release-files/Stash-TV-ARM32.apk | tee /tmp/stash-apk-signature.txt
+          test "$(awk -F': ' '/certificate SHA-256 digest:/ {print tolower($NF)}' /tmp/stash-apk-signature.txt | sort -u)" = 800f720a316b07f645382371fef41dfab64f39efdad704d6a5050265f16c70aa
+          "${tools}/aapt" dump badging release-files/Stash-TV-ARM32.apk | sed -n '1p' | grep -F "name='com.stash.app.debug'"
           cd release-files
           sha256sum Stash-TV-ARM32.apk | tee SHA256SUMS.txt
       - name: Publish public test release in the fork
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create tv-qa-20261227-2 release-files/* \
+          gh release create tv-qa-20261227-3 release-files/* \
             --repo floytvs/Stash \
-            --target 610525f656d4929e0bf9c36d69b65b48dc920d4d \
+            --target f354b72803c2d5178a0fce7769403d360ea4cce4 \
             --prerelease --title "Stash TV · ARM32 test build" \
-            --notes "Unofficial Android TV QA build from the fork. Exact source: https://github.com/floytvs/Stash/tree/610525f656d4929e0bf9c36d69b65b48dc920d4d (GPL-3.0). Built by Actions run 52009808750, not an upstream Stash release. ARMv7/32-bit. Includes expanded artwork layout and readable remote focus; changes still need physical TV testing. Test signing certificate; installation over another signature may fail. Use only sources and accounts you are authorized to access."
+            --notes "Unofficial Android TV QA build from the fork. Exact source: https://github.com/floytvs/Stash/tree/f354b72803c2d5178a0fce7769403d360ea4cce4 (GPL-3.0). Built by Actions run 52021640294, not an upstream Stash release. ARMv7/32-bit. Hides phone-only cellular controls on TVs without telephony, phone USB/MTP export, and crop settings unused by TV Full Art. Settings search and subtitles follow those capabilities. Includes previous remote focus and artwork fixes. Physical TV testing is still pending. Signing certificate verified against tv-qa-20261227-2; install over that QA build without removing it. Use only sources and accounts you are authorized to access."
