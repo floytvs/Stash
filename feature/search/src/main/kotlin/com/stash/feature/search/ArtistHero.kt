@@ -320,7 +320,7 @@ fun ArtistHero(
                                         modifier = Modifier.size(12.dp),
                                     )
                                     Text(
-                                        text = "Support",
+                                        text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_f32d5a3b17e6),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.SemiBold,
                                         color = goldInk,

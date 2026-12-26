@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="radio_depth_close">Похожие</string>
+    <string name="radio_depth_close_note">Знакомые исполнители</string>
+    <string name="radio_depth_mixed">Смешанный</string>
+    <string name="radio_depth_mixed_note">Немного знакомых, больше новых</string>
+    <string name="radio_depth_far">Необычные</string>
+    <string name="radio_depth_far_note">Редкие и неожиданные треки</string>
+</resources>

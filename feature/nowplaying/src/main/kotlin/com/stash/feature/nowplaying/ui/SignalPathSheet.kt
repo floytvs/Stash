@@ -162,7 +162,7 @@ fun SignalPathSheet(
                 .padding(bottom = 36.dp),
         ) {
             Text(
-                text = "Signal path",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_8fdd769e7d71),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             )
@@ -170,7 +170,7 @@ fun SignalPathSheet(
             val v = verdict?.withService(service)
             if (v == null) {
                 Text(
-                    text = "Start playing to see the path from file to DAC.",
+                    text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_8959158a73f8),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -229,7 +229,7 @@ fun SignalPathSheet(
             if (onOpenSettings != null && v.quality == SignalQuality.RESAMPLED) {
                 Spacer(modifier = Modifier.height(8.dp))
                 TextButton(onClick = onOpenSettings, modifier = Modifier.align(Alignment.End)) {
-                    Text("Hi-Res output settings")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_2d648cc58449))
                 }
             }
         }

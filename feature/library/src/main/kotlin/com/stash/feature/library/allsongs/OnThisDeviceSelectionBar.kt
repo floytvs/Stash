@@ -78,7 +78,7 @@ fun BoxScope.OnThisDeviceSelectionBar(
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text("Delete ${pluralize(doomed.size, "song")}?") },
-            text = { Text("The files are deleted from your phone. This can't be undone.") },
+            text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_4409cc5a8560)) },
             confirmButton = {
                 TextButton(
                     enabled = doomed.isNotEmpty(),
@@ -87,9 +87,9 @@ fun BoxScope.OnThisDeviceSelectionBar(
                         confirmDelete = false
                         selection.clear()
                     },
-                ) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+                ) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_f6fdbe48dc54), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) } },
         )
     }
 }

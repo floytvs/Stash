@@ -221,9 +221,9 @@ private fun Legend() {
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text("Tap a day to jump to it", style = MaterialTheme.typography.bodySmall, color = colors.textTertiary)
+        Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_60cca87f0290), style = MaterialTheme.typography.bodySmall, color = colors.textTertiary)
         Spacer(Modifier.weight(1f))
-        Text("Less", style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
+        Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_526cb7425ab8), style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
         Spacer(Modifier.width(6.dp))
         for (level in 1..4) {
             Box(
@@ -235,7 +235,7 @@ private fun Legend() {
             )
         }
         Spacer(Modifier.width(6.dp))
-        Text("More", style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
+        Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_4bab2d8fe13f), style = MaterialTheme.typography.labelSmall, color = colors.textTertiary)
     }
 }
 

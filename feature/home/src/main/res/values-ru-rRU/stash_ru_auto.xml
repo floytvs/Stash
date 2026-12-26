@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="home_backfill_saf_skipped">
+        <item quantity="one">Трек %d на внешнем хранилище будет помечен на следующей загрузке</item>
+        <item quantity="other">Треки %d на внешнем хранилище будут помечены на следующей загрузке</item>
+        <item quantity="few">Треки %d на внешнем хранилище будут помечены на следующей загрузке</item>
+        <item quantity="many">Треки %d на внешнем хранилище будут помечены на следующей загрузке</item>
+    </plurals>
+    <plurals name="home_tracks_count">
+        <item quantity="one">%d Трейлер</item>
+        <item quantity="other">Треки %d</item>
+        <item quantity="few">Треки %d</item>
+        <item quantity="many">Треки %d</item>
+    </plurals>
+    <plurals name="home_songs_count">
+        <item quantity="one">Песня %d</item>
+        <item quantity="other">%d скачать</item>
+        <item quantity="few">%d скачать</item>
+        <item quantity="many">%d скачать</item>
+    </plurals>
+</resources>

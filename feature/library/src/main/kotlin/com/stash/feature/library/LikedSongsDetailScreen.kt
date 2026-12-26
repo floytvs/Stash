@@ -195,7 +195,7 @@ fun LikedSongsDetailScreen(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = "No matching songs",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_6642d8e885e7),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -428,11 +428,11 @@ fun LikedSongsDetailScreen(
                         selection.clear()
                     },
                 ) {
-                    Text(text = "Remove", color = MaterialTheme.colorScheme.error)
+                    Text(text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_e963907dac5c), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showBatchDelete = false }) { Text("Cancel") }
+                TextButton(onClick = { showBatchDelete = false }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) }
             },
         )
     }
@@ -494,7 +494,7 @@ private fun LikedSongsEmptyState(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "No liked songs yet",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_f656edc861d5),
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -503,7 +503,7 @@ private fun LikedSongsEmptyState(
             Spacer(modifier = Modifier.height(4.dp))
 
             Text(
-                text = "Sync your library to get started",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_a8f9f23febb7),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -652,7 +652,7 @@ private fun LikedSongsHeader(
                             modifier = Modifier.size(20.dp),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = "Play All", style = MaterialTheme.typography.labelLarge)
+                        Text(text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_2bdeb6247903), style = MaterialTheme.typography.labelLarge)
                     }
                 }
 
@@ -672,7 +672,7 @@ private fun LikedSongsHeader(
                             modifier = Modifier.size(20.dp),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = "Shuffle", style = MaterialTheme.typography.labelLarge)
+                        Text(text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_5b772b7bfd0a), style = MaterialTheme.typography.labelLarge)
                     }
                 }
 

@@ -27,11 +27,11 @@ fun RemoveDownloadsConfirmDialog(
         text = { Text(removeDownloadsBody(totalBytes)) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text("Remove", color = MaterialTheme.colorScheme.error)
+                Text(androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_e963907dac5c), color = MaterialTheme.colorScheme.error)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
+            TextButton(onClick = onDismiss) { Text(androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_77dfd2135f4d)) }
         },
     )
 }

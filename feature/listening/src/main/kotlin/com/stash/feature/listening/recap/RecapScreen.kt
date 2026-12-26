@@ -655,7 +655,7 @@ private fun BottomActions(
                     Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = RecapBase, modifier = Modifier.size(22.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Play your top songs", style = RecapType.name.copy(fontSize = 16.sp), color = RecapBase)
+                        Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_ecbffcdfade8), style = RecapType.name.copy(fontSize = 16.sp), color = RecapBase)
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {

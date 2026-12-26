@@ -70,7 +70,7 @@ fun DiscoveryErrorCard(
                 onClick = onRetry,
                 shape = RoundedCornerShape(12.dp),
             ) {
-                Text("Retry")
+                Text(androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_9f5cd8a2e880))
             }
         }
     }

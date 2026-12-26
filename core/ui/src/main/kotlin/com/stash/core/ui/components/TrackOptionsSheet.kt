@@ -2,6 +2,9 @@ package com.stash.core.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -97,10 +100,12 @@ fun TrackOptionsSheet(
     // An All Songs file is played where it is and is never saved, queued from a menu, shared,
     // downloaded or deleted from Stash: those rows don't show for it.
     val scanned = track.isScannedSong
+    val isTv = LocalContext.current.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .then(if (isTv) Modifier.verticalScroll(rememberScrollState()) else Modifier)
             .padding(bottom = 32.dp),
     ) {
         // -- Track info header --
@@ -166,7 +171,7 @@ fun TrackOptionsSheet(
         if (!scanned) {
             SheetOptionRow(
                 icon = Icons.Default.PlaylistPlay,
-                label = playNextLabel(role, "Play Next"),
+                label = playNextLabel(role, stringResource(R.string.track_options_play_next)),
                 onClick = { onPlayNext(track) },
             )
         }
@@ -175,7 +180,7 @@ fun TrackOptionsSheet(
         if (!scanned && onAddToQueue != null && role.canQueue) {
             SheetOptionRow(
                 icon = Icons.Default.PlaylistAdd,
-                label = "Add to Queue",
+                label = stringResource(R.string.track_options_add_queue),
                 onClick = { onAddToQueue(track) },
             )
         }
@@ -184,7 +189,7 @@ fun TrackOptionsSheet(
         if (onStartRadio != null && role == ListenTogetherRole.NONE) {
             SheetOptionRow(
                 icon = com.stash.core.ui.icons.RadioSignal.Icon,
-                label = "Start radio",
+                label = stringResource(R.string.track_options_start_radio),
                 onClick = { onStartRadio(track) },
             )
         }
@@ -193,7 +198,7 @@ fun TrackOptionsSheet(
         if (!scanned) {
             SheetOptionRow(
                 icon = Icons.Default.FavoriteBorder,
-                label = "Save to Playlist",
+                label = stringResource(R.string.track_options_save_playlist),
                 onClick = { onSaveToPlaylist(track) },
             )
         }
@@ -208,13 +213,13 @@ fun TrackOptionsSheet(
         } else if (track.isDownloaded && onRemoveDownload != null) {
             SheetOptionRow(
                 icon = Icons.Default.DownloadDone,
-                label = "Remove download",
+                label = stringResource(R.string.track_options_remove_download),
                 onClick = { onRemoveDownload(track) },
             )
         } else if (!track.isDownloaded && !track.soundCloudPreview && onDownload != null) {
             SheetOptionRow(
                 icon = Icons.Default.Download,
-                label = "Download",
+                label = stringResource(R.string.track_options_download),
                 onClick = { onDownload(track) },
             )
         }
@@ -223,7 +228,7 @@ fun TrackOptionsSheet(
         if (!scanned && onShare != null) {
             SheetOptionRow(
                 icon = Icons.Default.Share,
-                label = "Share",
+                label = stringResource(R.string.track_options_share),
                 onClick = { onShare(track) },
             )
         }
@@ -232,7 +237,7 @@ fun TrackOptionsSheet(
         LocalPostToCommunity.current?.takeIf { !scanned }?.let { post ->
             SheetOptionRow(
                 icon = Icons.Default.Public,
-                label = "Post to Community",
+                label = stringResource(R.string.track_options_post_community),
                 onClick = { onDismiss(); post(PostTarget.Song(track)) },
             )
         }
@@ -265,7 +270,7 @@ fun TrackOptionsSheet(
             Spacer(modifier = Modifier.height(4.dp))
             SheetOptionRow(
                 icon = Icons.Default.Delete,
-                label = "Delete",
+                label = stringResource(R.string.track_options_delete),
                 tint = MaterialTheme.colorScheme.error,
                 onClick = { onDelete(track) },
             )
@@ -291,6 +296,7 @@ fun SheetOptionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .tvFocusRing()
             .clickable(onClick = onClick)
             .padding(horizontal = 20.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,

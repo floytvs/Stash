@@ -67,6 +67,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.isImeVisible
+import androidx.compose.runtime.withFrameNanos
+import com.stash.core.ui.components.tvFocusRing
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
@@ -156,6 +166,13 @@ fun SearchScreen(
     val focusRequester = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
     var fieldFocused by remember { mutableStateOf(false) }
+    // A concrete entry target on TV; SearchBar is read-only until OK, so this never opens the keyboard.
+    LaunchedEffect(tv) {
+        if (tv) {
+            withFrameNanos { }
+            runCatching { focusRequester.requestFocus() }
+        }
+    }
     // Here, not in the grid: the grid leaves while the field is tapped, and comes back where it was
     val browseListState = rememberLazyListState()
 
@@ -345,6 +362,7 @@ private fun OpenLinkCard(kind: OpenLinkKind, title: String, onClick: () -> Unit)
 // Search bar
 // ---------------------------------------------------------------------------
 
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun SearchBar(
     query: String,
@@ -355,6 +373,19 @@ private fun SearchBar(
     onFocusChanged: (Boolean) -> Unit = {},
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
+    val isTv = androidx.compose.ui.platform.LocalContext.current.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+    val manager = LocalFocusManager.current
+    var editing by remember { mutableStateOf(false) }
+    var sawKeyboard by remember { mutableStateOf(false) }
+    val imeVisible = WindowInsets.isImeVisible
+    LaunchedEffect(editing) {
+        if (isTv && editing) { withFrameNanos { }; keyboardController?.show() }
+    }
+    LaunchedEffect(imeVisible, editing) {
+        if (!isTv) return@LaunchedEffect
+        if (editing && imeVisible) sawKeyboard = true
+        else if (editing && sawKeyboard) { editing = false; sawKeyboard = false }
+    }
 
     // Command-hero field: a soft neutral tonal pill (plum until D9), the magnifier in the theme's
     // accent (the playing album's colour); the loud violet outline is
@@ -364,11 +395,31 @@ private fun SearchBar(
     OutlinedTextField(
         value = query,
         onValueChange = onQueryChanged,
+        readOnly = isTv && !editing,
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 12.dp)
             .focusRequester(focusRequester)
-            .onFocusChanged { onFocusChanged(it.isFocused) },
+            .tvFocusRing(RoundedCornerShape(28.dp))
+            .onFocusChanged {
+                onFocusChanged(it.isFocused)
+                if (isTv && !it.isFocused) { editing = false; sawKeyboard = false }
+            }
+            .onPreviewKeyEvent { event ->
+                if (!isTv || editing) return@onPreviewKeyEvent false
+                val direction = when (event.key) {
+                    Key.DirectionUp -> FocusDirection.Up
+                    Key.DirectionDown -> FocusDirection.Down
+                    else -> null
+                }
+                if (direction != null) {
+                    if (event.type == KeyEventType.KeyDown) manager.moveFocus(direction)
+                    true
+                } else if (event.key == Key.DirectionCenter || event.key == Key.Enter || event.key == Key.NumPadEnter) {
+                    if (event.type == KeyEventType.KeyDown) editing = true
+                    true
+                } else false
+            },
         placeholder = {
             Text(
                 text = stringResource(R.string.search_hint),
@@ -408,7 +459,7 @@ private fun SearchBar(
         ),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(
-            onSearch = { keyboardController?.hide(); onSearch() },
+            onSearch = { keyboardController?.hide(); onSearch(); if (isTv) { editing = false; sawKeyboard = false; manager.moveFocus(FocusDirection.Down) } },
         ),
     )
 }
@@ -447,12 +498,12 @@ private fun RecentSearches(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    text = "RECENT",
+                    text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_a3c0b9f24c9c),
                     style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 1.2.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
-                TextButton(onClick = onClearAll) { Text("Clear") }
+                TextButton(onClick = onClearAll) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_719ea396ad92)) }
             }
         }
         // By identity: two songs called "Intro" are two rows now, so the title alone would collide.
@@ -460,6 +511,7 @@ private fun RecentSearches(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .tvFocusRing()
                     .clickable { onTap(entry) }
                     .padding(horizontal = 20.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -487,7 +539,7 @@ private fun RecentSearches(
                         )
                     }
                 }
-                IconButton(onClick = { onRemove(entry) }) {
+                IconButton(onClick = { onRemove(entry) }, modifier = Modifier.tvFocusRing(CircleShape)) {
                     Icon(
                         imageVector = Icons.Default.Clear,
                         contentDescription = "Remove",
@@ -740,8 +792,8 @@ private fun TopResultCard(
 ) {
     val extendedColors = StashTheme.extendedColors
     val clickMod = when (item) {
-        is TopResultItem.ArtistTop -> Modifier.clickable { onArtistClick(item.artist) }
-        is TopResultItem.TrackTop -> Modifier.clickable { onTrackPlay(item.track) }
+        is TopResultItem.ArtistTop -> Modifier.tvFocusRing().clickable { onArtistClick(item.artist) }
+        is TopResultItem.TrackTop -> Modifier.tvFocusRing().clickable { onTrackPlay(item.track) }
     }
 
     Row(
@@ -941,7 +993,7 @@ private fun ErrorMessage(message: String, onRetry: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Search failed",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_e2e904ac10fc),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
@@ -953,7 +1005,7 @@ private fun ErrorMessage(message: String, onRetry: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(8.dp))
             TextButton(onClick = onRetry) {
-                Text("Retry")
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_9f5cd8a2e880))
             }
         }
     }
@@ -976,13 +1028,13 @@ private fun NoResultsMessage() {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "No results found",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_658e79f9dc7f),
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Try a different search term",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_39d6420eaad6),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -1007,13 +1059,13 @@ private fun EmptySearchPrompt() {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = "Search YouTube Music",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_23305b22f3e5),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(modifier = Modifier.height(8.dp))
             Text(
-                text = "Find any song or artist and download it to your library",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_777396c5cadd),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

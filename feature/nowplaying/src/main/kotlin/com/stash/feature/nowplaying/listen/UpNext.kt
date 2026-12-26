@@ -262,7 +262,7 @@ internal fun rememberUpNextState(
 internal fun LazyListScope.upNextItems(room: ListenTogetherState.InRoom, upNext: UpNextState) {
     item { SectionLabel("UP NEXT") }
     if (upNext.rows.isEmpty()) {
-        item { Text("Nothing queued yet", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        item { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_5cd47f40bcee), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
     items(upNext.rows, key = { it.uid }) { entry ->
         val face: @Composable () -> Unit = { entry.track.addedBy?.let { PersonAvatar(it, room.nameOf(it), 22.dp) } }

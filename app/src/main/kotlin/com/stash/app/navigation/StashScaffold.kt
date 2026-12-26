@@ -511,11 +511,17 @@ fun StashScaffold(
                         // "Chrome on Windows sent you 3 playlists and 40 likes." (link-sync spec §2.3): a
                         // dialog, shown once per send, never over the open player.
                         if (playerClosed) com.stash.feature.settings.weblink.InboxPrompt()
-                        MiniPlayer(
-                            onOpenQueue = { showQueue = true },
-                            onExpand = playerSheet::expand,
-                            sheet = playerSheet,
-                        )
+                        Box(Modifier.then(if (isTv) Modifier.onPreviewKeyEvent { event ->
+                            if (event.key == Key.DirectionUp && event.type == KeyEventType.KeyDown && playerClosed)
+                                runCatching { tvContentFocus.requestFocus(FocusDirection.Enter) }.getOrDefault(false)
+                            else false
+                        } else Modifier)) {
+                            MiniPlayer(
+                                onOpenQueue = { showQueue = true },
+                                onExpand = playerSheet::expand,
+                                sheet = playerSheet,
+                            )
+                        }
                     }
 
                     // The tab bar slides away as the player opens (gone by 60 %) and comes back as
@@ -554,10 +560,10 @@ fun StashScaffold(
             start = innerPadding.calculateStartPadding(layoutDirection) + if (isTv && !immersive && !selectionActive) TvRailWidth else 0.dp,
             top = if (bleedTop) 0.dp else innerPadding.calculateTopPadding(),
             end = innerPadding.calculateEndPadding(layoutDirection),
-            bottom = if (selectionActive) bottomChrome else 0.dp,
+            bottom = if (selectionActive || isTv) bottomChrome else 0.dp,
         )
         CompositionLocalProvider(
-            LocalBottomChromeInset provides if (selectionActive || (immersive && !miniOverRecord)) 0.dp else bottomChrome,
+            LocalBottomChromeInset provides if (isTv || selectionActive || (immersive && !miniOverRecord)) 0.dp else bottomChrome,
             // The NavHost takes its host lifecycle from here and caps every page at it.
             LocalLifecycleOwner provides pageLifecycleOwner,
         ) {

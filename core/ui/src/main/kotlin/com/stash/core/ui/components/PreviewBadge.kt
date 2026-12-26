@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun PreviewBadge() {
-    Text("Preview", style = MaterialTheme.typography.labelSmall,
+    Text(androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_f1fbb2b43dca), style = MaterialTheme.typography.labelSmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(4.dp))
             .padding(horizontal = 4.dp, vertical = 1.dp))

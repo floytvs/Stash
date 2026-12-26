@@ -30,11 +30,11 @@ fun PasteLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
     val link = MusicLinks.findUrl(text)
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add from a link") },
+        title = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_8fb352e8e852)) },
         text = {
             Column {
                 Text(
-                    "A Spotify, YouTube, SoundCloud or ListenBrainz link.",
+                    androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_ce3c306bde44),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -42,11 +42,11 @@ fun PasteLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
                 OutlinedTextField(
                     value = text,
                     onValueChange = { text = it },
-                    placeholder = { Text("Paste a link") },
+                    placeholder = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_ebe3908e21ad)) },
                     singleLine = true,
                     isError = text.isNotBlank() && link == null,
                     supportingText = if (text.isNotBlank() && link == null) {
-                        { Text("That isn't a supported music link") }
+                        { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_26b8b930fcb5)) }
                     } else {
                         null
                     },
@@ -55,8 +55,8 @@ fun PasteLinkDialog(onDismiss: () -> Unit, onOpen: (String) -> Unit) {
             }
         },
         confirmButton = {
-            TextButton(onClick = { link?.let(onOpen) }, enabled = link != null) { Text("Open") }
+            TextButton(onClick = { link?.let(onOpen) }, enabled = link != null) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_cf9b77061f7b)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) } },
     )
 }

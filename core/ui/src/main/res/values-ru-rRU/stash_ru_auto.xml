@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="votes">
+        <item quantity="one">%d Голосование</item>
+        <item quantity="other">%d Голосование</item>
+        <item quantity="few">%d Голосование</item>
+        <item quantity="many">%d Голосование</item>
+    </plurals>
+</resources>

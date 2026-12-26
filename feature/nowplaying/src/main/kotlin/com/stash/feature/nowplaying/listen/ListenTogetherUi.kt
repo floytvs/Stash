@@ -57,25 +57,25 @@ import kotlinx.coroutines.flow.SharedFlow
 fun ListenTogetherStartDialog(name: String, onNameChange: (String) -> Unit, onStart: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Listen together") },
+        title = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_7c4268da8669)) },
         text = {
             Column {
                 Text(
-                    "Friends who open your invite hear what you play, in time with you. You stay in control and can hand it over.",
+                    androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_3aefa751071f),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 OutlinedTextField(
                     value = name,
                     onValueChange = onNameChange,
-                    label = { Text("Show my name as") },
+                    label = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_060317e18453)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
                 )
             }
         },
-        confirmButton = { TextButton(onClick = onStart) { Text("Start") } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        confirmButton = { TextButton(onClick = onStart) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_952f375412e8)) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_77dfd2135f4d)) } },
     )
 }
 

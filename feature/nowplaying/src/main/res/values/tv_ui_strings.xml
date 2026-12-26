@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_ui_77dfd2135f4d">Cancel</string>
+    <string name="tv_ui_2f84eea5d45d">Copy link</string>
+    <string name="tv_ui_90ea0446c218">Custom sleep timer</string>
+    <string name="tv_ui_6dc96dda7778">Custom speed</string>
+    <string name="tv_ui_91343df021b5">Data provided by Discogs</string>
+    <string name="tv_ui_1a6ada18859e">Delete and block forever</string>
+    <string name="tv_ui_414ae70bccd8">Delete from library</string>
+    <string name="tv_ui_70afe9eff3f2">Dismiss</string>
+    <string name="tv_ui_a2bb9d34b8a1">End</string>
+    <string name="tv_ui_114882109830">End for everyone</string>
+    <string name="tv_ui_ba7999dc3136">End of track: music pauses when this song ends</string>
+    <string name="tv_ui_8c0f4c330029">End session</string>
+    <string name="tv_ui_83443e8d3826">End the session for everyone?</string>
+    <string name="tv_ui_3b2e66fd43f8">Find a better match</string>
+    <string name="tv_ui_795db2b2866d">Find in FLAC</string>
+    <string name="tv_ui_3aefa751071f">Friends who open your invite hear what you play, in time with you. You stay in control and can hand it over.</string>
+    <string name="tv_ui_2d648cc58449">Hi-Res output settings</string>
+    <string name="tv_ui_129daef04d80">Invite friends</string>
+    <string name="tv_ui_f44c1e425996">Joining…</string>
+    <string name="tv_ui_7e3520a97331">Leave</string>
+    <string name="tv_ui_f9395c6ced70">Leave the session?</string>
+    <string name="tv_ui_7c4268da8669">Listen together</string>
+    <string name="tv_ui_d76e4269c6ad">Listening together</string>
+    <string name="tv_ui_e03fc0301d9c">Looking for speakers…</string>
+    <string name="tv_ui_092f99ea11a3">Minutes</string>
+    <string name="tv_ui_586fa7a8e5c4">NOW PLAYING</string>
+    <string name="tv_ui_71821cb0dcdc">Nothing pinned. The top bar keeps just the menu button.</string>
+    <string name="tv_ui_5cd47f40bcee">Nothing queued yet</string>
+    <string name="tv_ui_40d33c87c5e5">Play next</string>
+    <string name="tv_ui_6ff42b75c926">Playback speed</string>
+    <string name="tv_ui_857710614f86">Reset to Radio and Queue</string>
+    <string name="tv_ui_448ab73ba1c2">Set</string>
+    <string name="tv_ui_09ca55ca52d2">Share</string>
+    <string name="tv_ui_060317e18453">Show my name as</string>
+    <string name="tv_ui_8fdd769e7d71">Signal path</string>
+    <string name="tv_ui_ef29989e4d9e">Sleep Timer</string>
+    <string name="tv_ui_952f375412e8">Start</string>
+    <string name="tv_ui_8959158a73f8">Start playing to see the path from file to DAC.</string>
+    <string name="tv_ui_9b6a2866ed19">What\'s wrong with this song?</string>
+    <string name="tv_ui_419249e6a102">Your phone and the speaker need to be on the same Wi-Fi.</string>
+</resources>

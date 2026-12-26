@@ -58,7 +58,7 @@ fun SharedTrackScreen(onBack: () -> Unit, viewModel: SharedTrackViewModel = hilt
         is SharedTrackUiState.Error -> {
             BareScreen(onBack) {
                 Text(s.message, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                if (s.retryable) { Spacer(Modifier.height(16.dp)); Button(onClick = viewModel::load) { Text("Retry") } }
+                if (s.retryable) { Spacer(Modifier.height(16.dp)); Button(onClick = viewModel::load) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_9f5cd8a2e880)) } }
             }
             return
         }
@@ -115,7 +115,7 @@ fun SharedTrackScreen(onBack: () -> Unit, viewModel: SharedTrackViewModel = hilt
                 ) {
                     Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Play")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_5d12bd53552c))
                 }
                 OutlinedButton(
                     onClick = { viewModel.like() },

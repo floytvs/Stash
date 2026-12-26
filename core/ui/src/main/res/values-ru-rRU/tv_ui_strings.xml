@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_ui_77dfd2135f4d">Отмена</string>
+    <string name="tv_ui_b2efeaa1a7d6">облако</string>
+    <string name="tv_ui_6e157c5da441">создавать</string>
+    <string name="tv_ui_9f272946359c">Создать плейлист</string>
+    <string name="tv_ui_86374904edba">Создать Playlist</string>
+    <string name="tv_ui_dc99d54d9990">местный</string>
+    <string name="tv_ui_1703444f10e7">Онлайн или офлайн</string>
+    <string name="tv_ui_544f7553c85a">Название Playlist</string>
+    <string name="tv_ui_f1fbb2b43dca">Предварительный просмотр</string>
+    <string name="tv_ui_e963907dac5c">Удалить</string>
+    <string name="tv_ui_9f5cd8a2e880">Повторить</string>
+    <string name="tv_ui_efc007a393f6">Сохранить</string>
+    <string name="tv_ui_3a9775dbdde3">Сохранить в плейлист</string>
+    <string name="tv_ui_8f5f925ea936">Сохранить для...</string>
+    <string name="tv_ui_913afff1faf7">Выбрать всё</string>
+</resources>

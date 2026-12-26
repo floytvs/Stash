@@ -336,9 +336,9 @@ fun HistoryScreen(
                 TextButton(onClick = {
                     viewModel.removeDay(day)
                     confirmRemoveDay = null
-                }) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+                }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_e963907dac5c), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmRemoveDay = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmRemoveDay = null }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_77dfd2135f4d)) } },
         )
     }
 }
@@ -410,7 +410,7 @@ private fun HistoryTopBar(
     ) {
         IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
         Text(
-            text = "History",
+            text = androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_90ccd6497400),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.weight(1f),
@@ -490,12 +490,12 @@ private fun DayHeader(
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                     DropdownMenuItem(
-                        text = { Text("Play this day") },
+                        text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_9ca8d470e49d)) },
                         leadingIcon = { Icon(Icons.Rounded.PlayArrow, contentDescription = null) },
                         onClick = { menuOpen = false; onPlayDay() },
                     )
                     DropdownMenuItem(
-                        text = { Text("Remove this day") },
+                        text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_d95f5e919a00)) },
                         leadingIcon = { Icon(Icons.Rounded.DeleteOutline, contentDescription = null) },
                         onClick = { menuOpen = false; onRemoveDay() },
                     )
@@ -527,14 +527,14 @@ private fun PausedCard(onResume: () -> Unit) {
             )
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text("History is paused", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_6ff99c58723f), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface)
                 Text(
-                    "New listens aren't saved or scrobbled.",
+                    androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_2a7a6b368175),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            TextButton(onClick = onResume) { Text("Resume") }
+            TextButton(onClick = onResume) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_b3bd0b5a7049)) }
         }
     }
 }
@@ -560,7 +560,7 @@ private fun ColdStartCard() {
                 Icon(Icons.Rounded.History, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
             }
             Spacer(Modifier.height(14.dp))
-            Text("Your history starts here", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_31333cdfb4e8), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             Spacer(Modifier.height(6.dp))
             Text(
                 "Every song you listen to lands here, newest first. A song counts once you've heard half of it: " +
@@ -591,12 +591,12 @@ private fun LoadMoreFailed(onRetry: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            "Couldn't load older listens",
+            androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_4bd7924000d0),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
-        TextButton(onClick = onRetry) { Text("Retry") }
+        TextButton(onClick = onRetry) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_9f5cd8a2e880)) }
     }
 }
 
@@ -623,7 +623,7 @@ private fun BackToToday(onClick: () -> Unit, modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Icon(Icons.Rounded.ArrowUpward, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(16.dp))
-            Text("Back to today", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimary)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_11ef20db8515), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimary)
         }
     }
 }

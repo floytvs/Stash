@@ -68,7 +68,7 @@ fun ShareMixSheet(
     }
     StashModalBottomSheet(onDismissRequest = onDismiss, containerColor = MaterialTheme.colorScheme.surface) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
-            Text("Share mix", style = MaterialTheme.typography.titleLarge)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_2a3822e5ff44), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(12.dp))
             when (val s = state) {
                 ShareMixUiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
@@ -76,10 +76,10 @@ fun ShareMixSheet(
                     var name by rememberSaveable { mutableStateOf(s.defaultName) }
                     var display by rememberSaveable { mutableStateOf(s.displayName.orEmpty()) }
                     var auto by rememberSaveable { mutableStateOf(true) }
-                    OutlinedTextField(name, { name = it.take(100) }, label = { Text("Name") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(display, { display = it.take(40) }, label = { Text("Show my name as (optional)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(name, { name = it.take(100) }, label = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_709a23220f2c)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(display, { display = it.take(40) }, label = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_e2d7ee54a5f8)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Keep it updated for followers", Modifier.weight(1f))
+                        Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_9130c47869c6), Modifier.weight(1f))
                         Switch(checked = auto, onCheckedChange = { auto = it })
                     }
                     s.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
@@ -87,22 +87,22 @@ fun ShareMixSheet(
                         Text(if (s.working) "Creating link…" else "Create link")
                     }
                     postToCommunity?.let { post ->
-                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }, enabled = !s.working, modifier = Modifier.fillMaxWidth()) { Text("Post to Community") }
+                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }, enabled = !s.working, modifier = Modifier.fillMaxWidth()) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_dbe3f7074caa)) }
                     }
                 }
                 is ShareMixUiState.Shared -> {
                     Text(s.url, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.height(12.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(onClick = { sendLink(context, s.name, trackCount, s.url) }) { Text("Share again") }
-                        OutlinedButton(onClick = { copy(context, s.url) }) { Text("Copy link") }
+                        Button(onClick = { sendLink(context, s.name, trackCount, s.url) }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_99d55ed2e349)) }
+                        OutlinedButton(onClick = { copy(context, s.url) }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_2f84eea5d45d)) }
                     }
                     postToCommunity?.let { post ->
-                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }) { Text("Post to Community") }
+                        OutlinedButton(onClick = { onDismiss(); post(PostTarget.Playlist(playlistId)) }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_dbe3f7074caa)) }
                     }
                     if (s.canManage) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("Keep it updated for followers", Modifier.weight(1f))
+                            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_9130c47869c6), Modifier.weight(1f))
                             Switch(checked = s.autoUpdate, onCheckedChange = viewModel::setAutoUpdate)
                         }
                         var confirm by remember { mutableStateOf(false) }
@@ -136,7 +136,7 @@ private fun ExportSection(
     Spacer(Modifier.height(16.dp))
     HorizontalDivider()
     Spacer(Modifier.height(12.dp))
-    Text("Export", style = MaterialTheme.typography.titleMedium)
+    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_f3e4fadb9e37), style = MaterialTheme.typography.titleMedium)
     Text(
         "A text file with a song a line, \"Artist - Title\". Other apps and playlist converters can read it.",
         style = MaterialTheme.typography.bodySmall,
@@ -184,7 +184,7 @@ private fun YouTubeMusicExport(playlistId: Long, playlistName: String, trackCoun
         Text(it, color = if (yt.isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant)
     }
     yt.playlistUrl?.let { url ->
-        TextButton(onClick = { openUrl(context, url) }) { Text("Open in YouTube Music") }
+        TextButton(onClick = { openUrl(context, url) }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_6ef455da380b)) }
     }
     if (yt.missing.isNotEmpty()) {
         Spacer(Modifier.height(4.dp))
@@ -193,7 +193,7 @@ private fun YouTubeMusicExport(playlistId: Long, playlistName: String, trackCoun
         if (yt.missing.size > MAX_MISSING_SHOWN) {
             Text("and ${yt.missing.size - MAX_MISSING_SHOWN} more", style = MaterialTheme.typography.bodySmall)
         }
-        TextButton(onClick = { copyList(context, yt.missing) }) { Text("Copy the list") }
+        TextButton(onClick = { copyList(context, yt.missing) }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_5b9ed088777b)) }
     }
 }
 

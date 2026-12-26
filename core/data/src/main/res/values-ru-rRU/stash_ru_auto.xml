@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="update_notification_title">Stash%1$s готов</string>
+    <string name="update_notification_tap_to_see">Нажмите, чтобы увидеть, что нового.</string>
+    <string name="update_notification_tap_to_download">Нажмите, чтобы получить его от GitHub.</string>
+    <string name="update_ready_notification_title">Stash%1$s готов к установке</string>
+    <string name="update_ready_notification_text">Нажмите, чтобы установить его.</string>
+    <string name="notif_downloads_title">Скачать песни</string>
+    <string name="notif_downloads_preparing">Подготовить...</string>
+    <string name="notif_downloads_progress">%1$d из %2$d</string>
+    <string name="notif_downloads_progress_waiting">%1$d от %2$d ·%3$d ждет без потерь</string>
+    <string name="notif_action_pause">Пауза</string>
+    <string name="notif_action_resume">Возобновить</string>
+    <string name="notif_storage_full_title">Downloads скачать</string>
+    <string name="notif_storage_full_text">Ваш телефон не в космосе, освободите место, затем нажмите Резюме.</string>
+    <string name="notif_rate_limited_title">Downloads Замедление</string>
+    <string name="notif_rate_limited_text">YouTube попросил нас подождать. Попробовав снова вокруг %1$s.</string>
+    <plurals name="notif_summary_downloaded">
+        <item quantity="one">Скачать песню %d</item>
+        <item quantity="other">Скачать песни %d</item>
+        <item quantity="few">Скачать песни %d</item>
+        <item quantity="many">Скачать песни %d</item>
+    </plurals>
+    <string name="notif_summary_try_later">%1$d снова попробует</string>
+    <string name="notif_summary_failed">%1$d провалился</string>
+    <string name="notif_summary_paused">%1$d остановился</string>
+    <string name="notif_summary_no_space">%1$d ждет космос</string>
+</resources>

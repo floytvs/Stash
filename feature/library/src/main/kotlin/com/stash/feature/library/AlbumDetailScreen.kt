@@ -182,7 +182,7 @@ fun AlbumDetailScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "No songs in your library yet",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_ee33f0f5fab7),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -200,7 +200,7 @@ fun AlbumDetailScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "No matching songs",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_6642d8e885e7),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -582,7 +582,7 @@ private fun AlbumDetailHeader(
                         modifier = Modifier.size(20.dp),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "Play All", style = MaterialTheme.typography.labelLarge)
+                    Text(text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_2bdeb6247903), style = MaterialTheme.typography.labelLarge)
                 }
 
                 BulkPlayButtonBox(
@@ -601,7 +601,7 @@ private fun AlbumDetailHeader(
                             modifier = Modifier.size(20.dp),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(text = "Shuffle", style = MaterialTheme.typography.labelLarge)
+                        Text(text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_5b772b7bfd0a), style = MaterialTheme.typography.labelLarge)
                     }
                 }
 

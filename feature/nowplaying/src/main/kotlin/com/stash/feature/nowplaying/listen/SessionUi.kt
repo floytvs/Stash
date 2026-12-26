@@ -442,7 +442,7 @@ internal fun RoomContent(
         userScrollEnabled = upNext.draggedIdx < 0,
     ) {
         item {
-            Text("Listening together", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_d76e4269c6ad), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             Text(
                 "$count ${if (count == 1) "person" else "people"} · " +
                     if (room.isHost) "you're hosting" else "${host?.name ?: "the host"} is hosting",
@@ -488,8 +488,8 @@ internal fun RoomContent(
             items(room.suggestions, key = { it.id }) { s ->
                 val from = nameOf(s.from) ?: "Someone"
                 SongRow(s.track, detail = "from $from", detailColor = personColor(s.from)) {
-                    TextButton(onClick = { onAnswer(s.id, false) }) { Text("Dismiss") }
-                    Button(onClick = { onAnswer(s.id, true) }) { Text("Play next") }
+                    TextButton(onClick = { onAnswer(s.id, false) }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_70afe9eff3f2)) }
+                    Button(onClick = { onAnswer(s.id, true) }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_40d33c87c5e5)) }
                 }
             }
         } else if (!room.isHost && mine.isNotEmpty()) {
@@ -514,7 +514,7 @@ internal fun RoomContent(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Invite friends", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_129daef04d80), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                     Text(
                         formatCode(room.code),
                         style = MaterialTheme.typography.bodyMedium.copy(letterSpacing = 1.5.sp),
@@ -522,19 +522,19 @@ internal fun RoomContent(
                         modifier = Modifier.semantics { contentDescription = "Room code ${room.code.toList().joinToString(" ")}" },
                     )
                 }
-                TextButton(onClick = { onCopyLink(room.url) }) { Text("Copy link") }
-                TextButton(onClick = { onShare(room.url) }) { Text("Share") }
+                TextButton(onClick = { onCopyLink(room.url) }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_2f84eea5d45d)) }
+                TextButton(onClick = { onShare(room.url) }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_09ca55ca52d2)) }
             }
             Spacer(Modifier.height(20.dp))
             val endColors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error)
             if (room.isHost && room.members.size <= 1) {
                 // Alone, leaving and ending are the same thing, and there's nobody to warn.
-                OutlinedButton(onClick = onEnd, modifier = Modifier.fillMaxWidth(), colors = endColors) { Text("End session") }
+                OutlinedButton(onClick = onEnd, modifier = Modifier.fillMaxWidth(), colors = endColors) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_8c0f4c330029)) }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    OutlinedButton(onClick = onLeave, modifier = Modifier.weight(1f)) { Text("Leave") }
+                    OutlinedButton(onClick = onLeave, modifier = Modifier.weight(1f)) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_7e3520a97331)) }
                     if (room.isHost) {
-                        OutlinedButton(onClick = onEnd, modifier = Modifier.weight(1f), colors = endColors) { Text("End for everyone") }
+                        OutlinedButton(onClick = onEnd, modifier = Modifier.weight(1f), colors = endColors) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_114882109830)) }
                     }
                 }
             }

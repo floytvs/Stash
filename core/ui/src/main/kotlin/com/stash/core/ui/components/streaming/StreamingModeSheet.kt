@@ -60,7 +60,7 @@ fun StreamingModeSheet(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(
-                text = "Online or offline",
+                text = androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_1703444f10e7),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,

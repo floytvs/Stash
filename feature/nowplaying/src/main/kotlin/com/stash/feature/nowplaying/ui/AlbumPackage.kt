@@ -97,7 +97,7 @@ internal fun AlbumPackage(
 internal fun DiscogsCredit(page: String, modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
     Text(
-        text = "Data provided by Discogs",
+        text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_91343df021b5),
         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp),
         color = npInk().copy(alpha = 0.6f),
         textDecoration = TextDecoration.Underline,

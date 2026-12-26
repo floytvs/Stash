@@ -749,7 +749,7 @@ internal fun FullArtLayer(
         if (discogs != null) {
             val uriHandler = LocalUriHandler.current
             Text(
-                text = "Data provided by Discogs",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_91343df021b5),
                 style = MaterialTheme.typography.labelSmall,
                 color = Color.White.copy(alpha = 0.5f),
                 modifier = Modifier

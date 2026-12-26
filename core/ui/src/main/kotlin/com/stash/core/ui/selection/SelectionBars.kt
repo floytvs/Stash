@@ -106,7 +106,7 @@ fun SelectionTopBar(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "Select all",
+                    text = androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_913afff1faf7),
                     style = MaterialTheme.typography.labelLarge,
                 )
             }

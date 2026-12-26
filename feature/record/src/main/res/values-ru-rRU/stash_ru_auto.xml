@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="record_most_played_label">Чаще всего слушали</string>
+    <string name="record_card_more">Показать варианты</string>
+    <string name="record_card_hide_keep_mixes">Спрячьте эту карту — ваши смеси остаются</string>
+    <string name="record_card_hide">Спрячьте эту карту</string>
+    <string name="record_card_hidden_keep_mixes">Карта скрыта. Ваши миксы остаются дома. Настройки › Внешний вид › Домашняя планировка возвращает его.</string>
+    <string name="record_card_hidden">Карта скрыта. Настройки › Внешний вид › Домашняя планировка возвращает ее.</string>
+    <string name="record_in_mixes_page_label">Ваша пластинка</string>
+</resources>

@@ -376,9 +376,9 @@ fun LibraryScreen(
                 confirmButton = {
                     TextButton(onClick = {
                         viewModel.downloadSelected(ids); selection.clear(); confirmDownloadIds = null
-                    }) { Text("Download") }
+                    }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_a479c9c34e87)) }
                 },
-                dismissButton = { TextButton(onClick = { confirmDownloadIds = null }) { Text("Cancel") } },
+                dismissButton = { TextButton(onClick = { confirmDownloadIds = null }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) } },
             )
         }
         confirmRemoveDownloads?.let { tracks ->
@@ -503,11 +503,11 @@ fun LibraryScreen(
                         Spacer(modifier = Modifier.width(4.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Also block these songs from future syncs",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_9b256cad1e23),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
-                                text = "Blocked songs never re-download. Unblock them in Settings later.",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_16c9ede8a308),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -530,7 +530,7 @@ fun LibraryScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showBatchDelete = false }) { Text("Cancel") }
+                TextButton(onClick = { showBatchDelete = false }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) }
             },
         )
     }
@@ -552,7 +552,7 @@ fun LibraryScreen(
         }
         AlertDialog(
             onDismissRequest = { showFlacConfirm = false },
-            title = { Text("Upgrade to FLAC?") },
+            title = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_a974e89ec01b)) },
             text = {
                 Column {
                     Text(
@@ -584,10 +584,10 @@ fun LibraryScreen(
                         showFlacConfirm = false
                         selection.clear()
                     },
-                ) { Text("Upgrade") }
+                ) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_a6f47e00e036)) }
             },
             dismissButton = {
-                TextButton(onClick = { showFlacConfirm = false }) { Text("Cancel") }
+                TextButton(onClick = { showFlacConfirm = false }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) }
             },
         )
     }
@@ -790,12 +790,12 @@ private fun LibraryContent(
                 }
                 DropdownMenu(expanded = addMenu, onDismissRequest = { addMenu = false }) {
                     DropdownMenuItem(
-                        text = { Text("Add from a link") },
+                        text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_8fb352e8e852)) },
                         leadingIcon = { Icon(Icons.Filled.Link, contentDescription = null) },
                         onClick = { addMenu = false; pasteLink = true },
                     )
                     DropdownMenuItem(
-                        text = { Text("Import audio files") },
+                        text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_57ba9f6430d2)) },
                         leadingIcon = { Icon(Icons.Filled.AudioFile, contentDescription = null) },
                         onClick = { addMenu = false; importPicker.launch(arrayOf("audio/*")) },
                     )
@@ -1092,7 +1092,7 @@ private fun RecentlyDownloadedRail(
 ) {
     Column {
         Text(
-            text = "RECENTLY DOWNLOADED",
+            text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_35147b0c4157),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.secondary,
             modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 8.dp),
@@ -1300,11 +1300,11 @@ private fun LikedTab(
                         Spacer(modifier = Modifier.width(4.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Also block this song from future syncs",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_b49544007e22),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
-                                text = "Blocked songs never re-download. Unblock them in Settings later.",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_16c9ede8a308),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -1327,7 +1327,7 @@ private fun LikedTab(
             },
             dismissButton = {
                 TextButton(onClick = { trackToDelete = null }) {
-                    Text("Cancel")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d))
                 }
             },
         )
@@ -1357,7 +1357,7 @@ private fun GlassSearchBar(
             onValueChange = onQueryChange,
             placeholder = {
                 Text(
-                    "Search library...",
+                    androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_f2ebca2d686d),
                     color = extendedColors.textTertiary,
                 )
             },
@@ -1428,7 +1428,7 @@ private fun LocalImportStrip(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     androidx.compose.material3.TextButton(onClick = onCancel) {
-                        Text("Cancel")
+                        Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d))
                     }
                 }
                 androidx.compose.material3.LinearProgressIndicator(
@@ -1460,7 +1460,7 @@ private fun LocalImportStrip(
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 androidx.compose.material3.TextButton(onClick = onDismiss) {
-                    Text("Dismiss")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_70afe9eff3f2))
                 }
             }
         }
@@ -1475,7 +1475,7 @@ private fun LocalImportStrip(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Import failed",
+                        text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_fbae892997d9),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.error,
                     )
@@ -1486,7 +1486,7 @@ private fun LocalImportStrip(
                     )
                 }
                 androidx.compose.material3.TextButton(onClick = onDismiss) {
-                    Text("Dismiss")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_70afe9eff3f2))
                 }
             }
         }
@@ -1902,12 +1902,12 @@ private fun PlaylistsGrid(
                         playlistToRemove = null
                     },
                 ) {
-                    Text("Remove", color = MaterialTheme.colorScheme.error)
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_e963907dac5c), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { playlistToRemove = null }) {
-                    Text("Cancel")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d))
                 }
             },
         )
@@ -1940,7 +1940,7 @@ private fun PlaylistsGrid(
                     if (!allDevices && mirrored && !offerEverywhere) {
                         Spacer(modifier = Modifier.height(12.dp))
                         Text(
-                            "It stops mirroring here; your other devices keep their copy.",
+                            androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_efcd5870df63),
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
@@ -1968,11 +1968,11 @@ private fun PlaylistsGrid(
                         Spacer(modifier = Modifier.width(4.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Also block these songs from future syncs",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_9b256cad1e23),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
-                                text = "Blocked songs never re-download. Unblock them in Settings later.",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_16c9ede8a308),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -1995,7 +1995,7 @@ private fun PlaylistsGrid(
             },
             dismissButton = {
                 TextButton(onClick = { playlistToDelete = null }) {
-                    Text("Cancel")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d))
                 }
             },
         )
@@ -2246,11 +2246,11 @@ private fun TracksTab(
                         Spacer(modifier = Modifier.width(4.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Also block this song from future syncs",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_b49544007e22),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
                             Text(
-                                text = "Blocked songs never re-download. Unblock them in Settings later.",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_16c9ede8a308),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -2273,7 +2273,7 @@ private fun TracksTab(
             },
             dismissButton = {
                 TextButton(onClick = { trackToDelete = null }) {
-                    Text("Cancel")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d))
                 }
             },
         )
@@ -2534,12 +2534,12 @@ private fun ArtistsGrid(
                         artistToDelete = null
                     },
                 ) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_f6fdbe48dc54), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { artistToDelete = null }) {
-                    Text("Cancel")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d))
                 }
             },
         )
@@ -2755,16 +2755,16 @@ private fun AlbumsGrid(
         AlertDialog(
             onDismissRequest = { albumToRemove = null },
             title = { Text("Remove \"${album.name}\"?") },
-            text = { Text("The album leaves your library. Its songs stay, and downloaded ones stay on your phone.") },
+            text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_65cbc1ccf132)) },
             confirmButton = {
                 TextButton(
                     onClick = {
                         onRemoveAlbum(album)
                         albumToRemove = null
                     },
-                ) { Text("Remove", color = MaterialTheme.colorScheme.error) }
+                ) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_e963907dac5c), color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { albumToRemove = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { albumToRemove = null }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) } },
         )
     }
 }
@@ -3072,7 +3072,7 @@ private fun EmptyTabMessage(message: String, onClear: (() -> Unit)? = null) {
             )
             // Emptied by the user's own search/filter (see noMatchMessage): one tap undoes it.
             if (onClear != null) {
-                TextButton(onClick = onClear) { Text("Show everything") }
+                TextButton(onClick = onClear) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_ab2d96c48c9c)) }
             }
         }
     }

@@ -111,7 +111,7 @@ fun TopScreen(
             if (s.isEmpty && !stale) {
                 item(key = "empty") {
                     Text(
-                        text = "Nothing heard in this period yet.",
+                        text = androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_5b8c4c98d013),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,

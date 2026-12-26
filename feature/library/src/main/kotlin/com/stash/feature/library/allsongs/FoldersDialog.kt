@@ -32,11 +32,11 @@ internal fun FoldersDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Scan folders") },
+        title = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_8d4df88bafb4)) },
         text = {
             Column {
                 if (folders.isEmpty()) {
-                    Text("No folders yet. Songs in the folders you add (and their subfolders) show up here.")
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_4190e7cc2c6d))
                 }
                 folders.forEach { folder ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -53,7 +53,7 @@ internal fun FoldersDialog(
                     }
                 }
                 if (folders.isNotEmpty()) {
-                    TextButton(onClick = onRescan, enabled = !scanning) { Text("Rescan now") }
+                    TextButton(onClick = onRescan, enabled = !scanning) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_d9e52d787515)) }
                 }
             }
         },
@@ -61,9 +61,9 @@ internal fun FoldersDialog(
             TextButton(onClick = onAddFolder) {
                 Icon(Icons.Filled.CreateNewFolder, contentDescription = null)
                 Spacer(Modifier.width(8.dp))
-                Text("Add folder")
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_03eb1a44337c))
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Done") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_e9b450d14bc2)) } },
     )
 }

@@ -73,7 +73,7 @@ fun SharedMixScreen(
         is SharedMixUiState.Error -> {
             BareScreen(onBack) {
                 Text(st.message, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-                if (st.retryable) { Spacer(Modifier.height(16.dp)); Button(onClick = viewModel::load) { Text("Retry") } }
+                if (st.retryable) { Spacer(Modifier.height(16.dp)); Button(onClick = viewModel::load) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_9f5cd8a2e880)) } }
             }
             return
         }
@@ -128,11 +128,11 @@ fun SharedMixScreen(
                     ) {
                         Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Play")
+                        Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_5d12bd53552c))
                     }
                     when {
                         s.isOwnMix -> Text(
-                            "This is your mix",
+                            androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_08c09da8ea23),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign = TextAlign.Center,
@@ -146,7 +146,7 @@ fun SharedMixScreen(
                         ) {
                             Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Following")
+                            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_90eeb1008380))
                         }
                         else -> {
                             OutlinedButton(
@@ -155,7 +155,7 @@ fun SharedMixScreen(
                                 modifier = Modifier.weight(1f),
                                 contentPadding = PaddingValues(vertical = 12.dp),
                                 shape = RoundedCornerShape(12.dp),
-                            ) { Text("Follow") }
+                            ) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_66587a7a62a9)) }
                             IconButton(
                                 onClick = { viewModel.saveCopy(onJoinedPlaylist) },
                                 enabled = !s.busy,

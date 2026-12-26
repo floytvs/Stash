@@ -145,7 +145,7 @@ internal fun ListeningHeatmap(
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Less", style = MaterialTheme.typography.labelSmall, color = labelColor)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_526cb7425ab8), style = MaterialTheme.typography.labelSmall, color = labelColor)
             Spacer(Modifier.width(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
                 shades.forEach { shade ->
@@ -153,7 +153,7 @@ internal fun ListeningHeatmap(
                 }
             }
             Spacer(Modifier.width(6.dp))
-            Text("More", style = MaterialTheme.typography.labelSmall, color = labelColor)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_4bab2d8fe13f), style = MaterialTheme.typography.labelSmall, color = labelColor)
         }
     }
     }

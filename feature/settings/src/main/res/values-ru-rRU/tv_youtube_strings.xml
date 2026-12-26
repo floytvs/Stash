@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_youtube_focus_page">Страница</string>
+    <string name="tv_youtube_cursor_hint">Стрелками перемещайте указатель, OK выбирает элемент. Назад возвращает на предыдущую страницу.</string>
+</resources>

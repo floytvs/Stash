@@ -223,7 +223,7 @@ fun MadeForYouScreen(onBack: () -> Unit, onOpenHome: () -> Unit = onBack, viewMo
             if (state.free && state.stage == Stage.Ask) {
                 Spacer(Modifier.width(10.dp))
                 Text(
-                    "Supporter sign-in", style = MaterialTheme.typography.labelLarge, color = Paper, maxLines = 1,
+                    androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_0757ad26fb35), style = MaterialTheme.typography.labelLarge, color = Paper, maxLines = 1,
                     modifier = Modifier.clip(RoundedCornerShape(18.dp)).background(paper(0.14f))
                         .clickable(role = Role.Button, onClickLabel = "Sign in as a supporter", onClick = viewModel::signInAsSupporter)
                         .padding(horizontal = 14.dp, vertical = 10.dp),
@@ -276,9 +276,9 @@ private fun Offer(state: MadeForYouUiState, vm: MadeForYouViewModel) {
         val body = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp)
         if (state.offer == OfferWhy.Gate) {
             BotKick("Stash Bot · for supporters")
-            Text("Playlists made from how you listen", style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_ae49a3350c37), style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
             Text(
-                "Say what you want to hear, or let it choose. Stash Bot reads your likes, plays, skips and playlists, builds from them, and finds new songs that fit.",
+                androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_dac66daa181f),
                 style = body, color = paper(0.9f), modifier = Modifier.padding(top = 16.dp),
             )
             Text("Supporters get about 40 playlists a month.", style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold), color = Paper, modifier = Modifier.padding(top = 14.dp))
@@ -288,8 +288,8 @@ private fun Offer(state: MadeForYouUiState, vm: MadeForYouViewModel) {
             Fan(if (change) state.version?.picks.orEmpty().mapNotNull { it.art }.distinct().take(3) else state.read?.covers.orEmpty().take(3))
             if (change) {
                 Kick("For supporters")
-                Text("Change it until it's right.", style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
-                Text("Longer, slower at the end, more songs you haven't heard, none of one artist. Say it, and the playlist is remade around what you kept.", style = body, color = paper(0.9f), modifier = Modifier.padding(top = 16.dp))
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_04501aac7df0), style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_e5054f863e8e), style = body, color = paper(0.9f), modifier = Modifier.padding(top = 16.dp))
             } else {
                 val of = state.allowance?.of?.takeIf { it > 0 } ?: 3
                 val word = listOf("", "one", "two", "three", "four", "five", "six").getOrNull(of) ?: of.toString()
@@ -349,9 +349,9 @@ private fun First(onGotIt: () -> Unit, onNotNow: () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().padding(start = 24.dp, end = 24.dp, top = 76.dp)) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             Kick("Before your first one")
-            Text("What leaves your phone", style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_30572593f0dd), style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
             Text(
-                "To make a playlist yours, Stash sends a short summary of your listening to an AI service, with what you ask for.",
+                androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_93c45788e290),
                 style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 25.sp), color = paper(0.9f), modifier = Modifier.padding(top = 16.dp),
             )
             Spacer(Modifier.height(22.dp))
@@ -361,7 +361,7 @@ private fun First(onGotIt: () -> Unit, onNotNow: () -> Unit) {
             Sent("The words you type", yes = true)
             Box(Modifier.padding(vertical = 6.dp).fillMaxWidth().height(1.dp).background(paper(0.14f)))
             Sent("Never your name, account, logins, files or where you are", yes = false)
-            Text("Stash keeps none of it after the playlist is made.", style = MaterialTheme.typography.bodySmall, color = Soft, modifier = Modifier.padding(top = 14.dp, bottom = 16.dp))
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_9d1bc7bbe8a6), style = MaterialTheme.typography.bodySmall, color = Soft, modifier = Modifier.padding(top = 14.dp, bottom = 16.dp))
         }
         Cta("Got it", onClick = onGotIt)
         TextLink("Not now", onClick = onNotNow)
@@ -387,7 +387,7 @@ private fun Ask(state: MadeForYouUiState, vm: MadeForYouViewModel) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, top = 76.dp)) {
             // A free playlist is not Opus's, so nothing on a free listener's screens says it is.
             BotKick(if (state.free) "Stash Bot" else "Stash Bot · Claude Opus 5.5")
-            Text("What do you want to hear?", style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_ed479e5e96dd), style = huge(), color = Paper, modifier = Modifier.padding(top = 14.dp).semantics { heading() })
             val style = MaterialTheme.typography.titleLarge.copy(fontSize = 21.sp, lineHeight = 30.sp, fontWeight = FontWeight.Medium)
             BasicTextField(
                 value = state.ask, onValueChange = vm::setAsk, textStyle = style.copy(color = Paper), cursorBrush = SolidColor(Paper),
@@ -396,7 +396,7 @@ private fun Ask(state: MadeForYouUiState, vm: MadeForYouViewModel) {
                 modifier = Modifier.fillMaxWidth().padding(top = 14.dp).heightIn(min = 64.dp).semantics { contentDescription = "Say what you want to hear" },
                 decorationBox = { inner ->
                     Box {
-                        if (state.ask.isEmpty()) Text("Say it in your own words", style = style, color = paper(0.5f))
+                        if (state.ask.isEmpty()) Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_bffc192ed084), style = style, color = paper(0.5f))
                         inner()
                     }
                 },
@@ -404,7 +404,7 @@ private fun Ask(state: MadeForYouUiState, vm: MadeForYouViewModel) {
             Spacer(Modifier.height(18.dp))
             Surprise(state.read?.covers.orEmpty(), enabled = state.canMake) { vm.make(surprise = true) }
             if (state.read?.thin == true) {
-                Text("Play and like a little more first: there isn't enough listening yet to make one from.", style = MaterialTheme.typography.bodyMedium, color = paper(0.9f), modifier = Modifier.padding(top = 14.dp))
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_d02387b20163), style = MaterialTheme.typography.bodyMedium, color = paper(0.9f), modifier = Modifier.padding(top = 14.dp))
             }
             Spacer(Modifier.height(20.dp))
         }
@@ -476,8 +476,8 @@ private fun Surprise(covers: List<String>, enabled: Boolean, onClick: () -> Unit
             Sleeve(covers.getOrNull(0), 52.dp, Modifier.offset(x = 16.dp, y = 2.dp), corner = 6.dp)
         }
         Column(Modifier.padding(start = 16.dp)) {
-            Text("Surprise me", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = 19.sp), color = Paper)
-            Text("It reads everything you play, like and skip, then decides.", style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = Soft)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_92898d554d3a), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold, fontSize = 19.sp), color = Paper)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_4f2673b7ed9d), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = Soft)
         }
     }
 }
@@ -743,7 +743,7 @@ private fun Making(state: MadeForYouUiState, onOpen: () -> Unit) {
                             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
                             Icon(Icons.Filled.ArrowDownward, contentDescription = null, tint = Paper, modifier = Modifier.size(18.dp))
-                            Text("Latest", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Paper)
+                            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_decd7ca80010), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Paper)
                         }
                     }
                 }
@@ -764,7 +764,7 @@ private fun Making(state: MadeForYouUiState, onOpen: () -> Unit) {
                     Box(
                         Modifier.height(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClickLabel = "Show the waiting thoughts now") { pacer.showNow(feed); follow = true }.padding(horizontal = 14.dp),
                         contentAlignment = Alignment.Center,
-                    ) { Text("Show now", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Paper) }
+                    ) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_1edd3ea84ac7), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp), color = Paper) }
                 }
             }
 
@@ -881,7 +881,7 @@ private fun PlaylistRow(pick: Pick, modifier: Modifier = Modifier) {
         }
         if (pick.isNew) {
             Text(
-                "NEW", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.sp), color = Paper,
+                androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_66aabd91fc41), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.sp), color = Paper,
                 modifier = Modifier.border(1.dp, paper(0.5f), RoundedCornerShape(10.dp)).padding(horizontal = 8.dp, vertical = 3.dp),
             )
         }
@@ -909,11 +909,11 @@ private fun Playlist(state: MadeForYouUiState, vm: MadeForYouViewModel, onOpenHo
                 // Changing a playlist is a supporter's: one quiet row says so, and opens what supporting adds.
                 Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).clip(RoundedCornerShape(32.dp)).background(Color(0xFF26262E)).padding(start = 20.dp, end = 10.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Want it longer, or slower?", style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp), color = Paper)
-                        Text("Supporters can ask for changes.", style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp), color = Soft)
+                        Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_a927ba44535f), style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp), color = Paper)
+                        Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_be4d03fd987d), style = MaterialTheme.typography.bodySmall.copy(fontSize = 13.sp), color = Soft)
                     }
                     Box(Modifier.padding(start = 12.dp).height(44.dp).clip(RoundedCornerShape(22.dp)).background(Paper).clickable(role = Role.Button, onClick = vm::seeChange).padding(horizontal = 20.dp), contentAlignment = Alignment.Center) {
-                        Text("See how", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 15.sp), color = Ink)
+                        Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_8ac2af91c63b), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, fontSize = 15.sp), color = Ink)
                     }
                 }
                 return@Column
@@ -985,13 +985,13 @@ private fun Head(state: MadeForYouUiState, version: Version, vm: MadeForYouViewM
         }
         Row(Modifier.padding(top = 14.dp).heightIn(min = 22.dp), verticalAlignment = Alignment.CenterVertically) {
             if (state.saved) {
-                Text("On Home and in your Library. ", style = MaterialTheme.typography.bodySmall, color = Soft)
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_1f8f17e59f49), style = MaterialTheme.typography.bodySmall, color = Soft)
                 Text(
-                    "Show me", style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold), color = Paper,
+                    androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_ded0a5ddec17), style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold), color = Paper,
                     modifier = Modifier.clickable(role = Role.Button, onClick = onOpenHome).padding(vertical = 12.dp),
                 )
             } else if (state.saving) {
-                Text("Saving to your Library", style = MaterialTheme.typography.bodySmall, color = Soft)
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_d19ab9d97c7f), style = MaterialTheme.typography.bodySmall, color = Soft)
             }
         }
         if (version.did.isNotBlank()) {
@@ -999,7 +999,7 @@ private fun Head(state: MadeForYouUiState, version: Version, vm: MadeForYouViewM
                 Text(version.did, style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp), color = paper(0.86f), modifier = Modifier.weight(1f))
                 if (state.at > 0) {
                     Text(
-                        "Undo", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold), color = Paper,
+                        androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_39fc72124884), style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold), color = Paper,
                         modifier = Modifier.clip(RoundedCornerShape(22.dp)).clickable(role = Role.Button, onClick = vm::undo).padding(horizontal = 14.dp, vertical = 13.dp),
                     )
                 }
@@ -1033,7 +1033,7 @@ private fun SongRow(pick: Pick, onPlay: () -> Unit, onDrop: () -> Unit, modifier
         }
         if (pick.isNew) {
             Text(
-                "NEW", style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.sp), color = Paper,
+                androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_66aabd91fc41), style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, fontSize = 10.sp, letterSpacing = 1.sp), color = Paper,
                 modifier = Modifier.border(1.dp, paper(0.5f), RoundedCornerShape(10.dp)).padding(horizontal = 8.dp, vertical = 3.dp).semantics { stateDescription = "New to you" },
             )
         }

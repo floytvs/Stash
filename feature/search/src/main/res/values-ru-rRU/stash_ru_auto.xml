@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="artist_monthly_listeners">
+        <item quantity="one">%1$s ежемесячный слушатель</item>
+        <item quantity="other">%1$s ежемесячные прослушивания</item>
+        <item quantity="few">%1$s ежемесячные прослушивания</item>
+        <item quantity="many">%1$s ежемесячные прослушивания</item>
+    </plurals>
+</resources>

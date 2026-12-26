@@ -257,7 +257,7 @@ internal fun RankedRow(
 @Composable
 internal fun EstimatedFootnote(modifier: Modifier = Modifier) {
     Text(
-        text = "Some listening time is estimated from song length.",
+        text = androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_da7335c8ed0f),
         style = MaterialTheme.typography.bodySmall,
         color = StashTheme.extendedColors.textTertiary,
         modifier = modifier.fillMaxWidth().padding(horizontal = Gutter, vertical = 16.dp),

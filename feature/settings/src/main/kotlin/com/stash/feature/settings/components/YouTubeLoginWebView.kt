@@ -1,6 +1,16 @@
 package com.stash.feature.settings.components
 
 import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.os.SystemClock
+import android.content.Context
+import android.view.KeyEvent
+import android.view.MotionEvent
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.compose.ui.platform.LocalContext
+import com.stash.core.ui.components.tvFocusRing
 import android.util.Log
 import android.view.ViewGroup
 import android.webkit.CookieManager
@@ -90,6 +100,7 @@ fun YouTubeLoginWebView(
 ) {
     // Its WebView must not be drawn again by the glass's blur (see HoldChromeBlurOff).
     HoldChromeBlurOff()
+    val isTv = LocalContext.current.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
     var isLoading by remember { mutableStateOf(true) }
     var cookieFound by remember { mutableStateOf(false) }
     var webViewRef by remember { mutableStateOf<WebView?>(null) }
@@ -107,12 +118,16 @@ fun YouTubeLoginWebView(
         TopAppBar(
             title = { Text(stringResource(R.string.settings_youtube_signin_title)) },
             navigationIcon = {
-                TextButton(onClick = onDismiss) {
+                TextButton(onClick = onDismiss, modifier = Modifier.tvFocusRing()) {
                     Text(stringResource(R.string.settings_cancel))
                 }
             },
             actions = {
-                TextButton(onClick = onManualFallback) {
+                if (isTv) TextButton(
+                    onClick = { webViewRef?.requestFocus() },
+                    modifier = Modifier.tvFocusRing(),
+                ) { Text(stringResource(R.string.tv_youtube_focus_page)) }
+                TextButton(onClick = onManualFallback, modifier = Modifier.tvFocusRing()) {
                     Text(
                         stringResource(R.string.settings_youtube_paste_cookie_action),
                         style = MaterialTheme.typography.labelMedium,
@@ -123,6 +138,8 @@ fun YouTubeLoginWebView(
                 containerColor = MaterialTheme.colorScheme.surface,
             ),
         )
+
+        if (isTv) Text(stringResource(R.string.tv_youtube_cursor_hint), style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
 
         if (cookieFound) {
             Text(
@@ -146,7 +163,7 @@ fun YouTubeLoginWebView(
                     clearYouTubeWebSession()
                     CookieManager.getInstance().setAcceptCookie(true)
 
-                    WebView(context).apply {
+                    (if (isTv) TvLoginWebView(context) else WebView(context)).apply {
                         layoutParams = ViewGroup.LayoutParams(
                             ViewGroup.LayoutParams.MATCH_PARENT,
                             ViewGroup.LayoutParams.MATCH_PARENT,
@@ -219,7 +236,7 @@ fun YouTubeLoginWebView(
                             }
                         }
 
-                        if (context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)) {
+                        if (isTv) {
                             isFocusable = true
                             isFocusableInTouchMode = true
                             post { requestFocus(android.view.View.FOCUS_DOWN) }
@@ -243,6 +260,82 @@ fun YouTubeLoginWebView(
             // Over the page, not above it: the page never moves or resizes with it.
             SignInLoadingBar(isLoading)
         }
+    }
+}
+
+/**
+ * A TV remote cannot tap mobile web controls. Keep the ordinary WebView page and
+ * keyboard, but provide a visible pointer controlled by D-pad while the page
+ * owns focus. No sign-in requests or WebView security settings are changed.
+ */
+private class TvLoginWebView(context: Context) : WebView(context) {
+    private val dp = resources.displayMetrics.density
+    private var cursorX = 0f
+    private var cursorY = 0f
+    private val cursorPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (oldw == 0 || oldh == 0) {
+            cursorX = w * 0.5f
+            cursorY = h * 0.25f
+        } else {
+            cursorX = cursorX.coerceIn(0f, w.toFloat())
+            cursorY = cursorY.coerceIn(0f, h.toFloat())
+        }
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        if (!hasFocus() || keyboardVisible()) return
+        val x = cursorX + scrollX
+        val y = cursorY + scrollY
+        cursorPaint.style = Paint.Style.FILL
+        cursorPaint.color = android.graphics.Color.WHITE
+        canvas.drawCircle(x, y, 9f * dp, cursorPaint)
+        cursorPaint.style = Paint.Style.STROKE
+        cursorPaint.strokeWidth = 2f * dp
+        cursorPaint.color = android.graphics.Color.BLACK
+        canvas.drawCircle(x, y, 9f * dp, cursorPaint)
+    }
+
+    private fun keyboardVisible(): Boolean =
+        ViewCompat.getRootWindowInsets(this)?.isVisible(WindowInsetsCompat.Type.ime()) == true
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (keyboardVisible() || width <= 0 || height <= 0) return super.dispatchKeyEvent(event)
+        val step = if (event.repeatCount > 4) 42f * dp else 22f * dp
+        val code = event.keyCode
+        if (code !in listOf(KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN,
+                KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT,
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER)) return super.dispatchKeyEvent(event)
+        // Let focus leave the page via its upper edge to reach the toolbar.
+        if (code == KeyEvent.KEYCODE_DPAD_UP && cursorY <= 10f * dp && !canScrollVertically(-1)) {
+            return super.dispatchKeyEvent(event)
+        }
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            when (code) {
+                KeyEvent.KEYCODE_DPAD_LEFT -> cursorX = (cursorX - step).coerceAtLeast(0f)
+                KeyEvent.KEYCODE_DPAD_RIGHT -> cursorX = (cursorX + step).coerceAtMost(width.toFloat() - 1f)
+                KeyEvent.KEYCODE_DPAD_UP -> {
+                    if (cursorY <= 10f * dp && canScrollVertically(-1)) scrollBy(0, -(step * 3).toInt())
+                    else cursorY = (cursorY - step).coerceAtLeast(0f)
+                }
+                KeyEvent.KEYCODE_DPAD_DOWN -> {
+                    if (cursorY >= height - 10f * dp && canScrollVertically(1)) scrollBy(0, (step * 3).toInt())
+                    else cursorY = (cursorY + step).coerceAtMost(height.toFloat() - 1f)
+                }
+                KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER -> if (event.repeatCount == 0) {
+                    val now = SystemClock.uptimeMillis()
+                    for (action in intArrayOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
+                        val tap = MotionEvent.obtain(now, SystemClock.uptimeMillis(), action, cursorX, cursorY, 0)
+                        try { dispatchTouchEvent(tap) } finally { tap.recycle() }
+                    }
+                }
+            }
+            invalidate()
+        }
+        return true
     }
 }
 

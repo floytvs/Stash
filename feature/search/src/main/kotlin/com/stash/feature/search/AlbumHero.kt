@@ -339,7 +339,7 @@ fun AlbumHero(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "Play",
+                        text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_5d12bd53552c),
                         style = MaterialTheme.typography.labelLarge,
                     )
                 }
@@ -356,7 +356,7 @@ fun AlbumHero(
                     )
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = "Queue",
+                        text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_d325fcd91938),
                         style = MaterialTheme.typography.labelLarge,
                     )
                 }
@@ -390,7 +390,7 @@ fun AlbumHero(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            text = "Shuffle",
+                            text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_5b772b7bfd0a),
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }
@@ -409,7 +409,7 @@ fun AlbumHero(
                         )
                         Spacer(Modifier.width(6.dp))
                         Text(
-                            text = "Download all",
+                            text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_d69edf7c4545),
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }

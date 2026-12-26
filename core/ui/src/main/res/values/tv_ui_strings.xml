@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_ui_77dfd2135f4d">Cancel</string>
+    <string name="tv_ui_b2efeaa1a7d6">Cloud</string>
+    <string name="tv_ui_6e157c5da441">Create</string>
+    <string name="tv_ui_9f272946359c">Create New Playlist</string>
+    <string name="tv_ui_86374904edba">Create Playlist</string>
+    <string name="tv_ui_dc99d54d9990">Local</string>
+    <string name="tv_ui_1703444f10e7">Online or offline</string>
+    <string name="tv_ui_544f7553c85a">Playlist name</string>
+    <string name="tv_ui_f1fbb2b43dca">Preview</string>
+    <string name="tv_ui_e963907dac5c">Remove</string>
+    <string name="tv_ui_9f5cd8a2e880">Retry</string>
+    <string name="tv_ui_efc007a393f6">Save</string>
+    <string name="tv_ui_3a9775dbdde3">Save to Playlist</string>
+    <string name="tv_ui_8f5f925ea936">Save to…</string>
+    <string name="tv_ui_913afff1faf7">Select all</string>
+</resources>

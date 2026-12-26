@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_ui_77dfd2135f4d">Отмена</string>
+    <string name="tv_ui_2f84eea5d45d">Ссылка для копирования</string>
+    <string name="tv_ui_90ea0446c218">Таймер сна на заказ</string>
+    <string name="tv_ui_6dc96dda7778">Пользовательская скорость</string>
+    <string name="tv_ui_91343df021b5">Данные, предоставленные Discogs</string>
+    <string name="tv_ui_1a6ada18859e">Удалить и заблокировать навсегда</string>
+    <string name="tv_ui_414ae70bccd8">Удалить из библиотеки</string>
+    <string name="tv_ui_70afe9eff3f2">Закрыть</string>
+    <string name="tv_ui_a2bb9d34b8a1">Конец</string>
+    <string name="tv_ui_114882109830">Конец для всех</string>
+    <string name="tv_ui_ba7999dc3136">Конец трека: музыка останавливается, когда эта песня заканчивается</string>
+    <string name="tv_ui_8c0f4c330029">Завершающая сессия</string>
+    <string name="tv_ui_83443e8d3826">Завершить сеанс для всех?</string>
+    <string name="tv_ui_3b2e66fd43f8">Найти другую версию</string>
+    <string name="tv_ui_795db2b2866d">Найти в FLAC</string>
+    <string name="tv_ui_3aefa751071f">Друзья, которые откроют ваше приглашение, услышат, во что вы играете, вовремя с вами. Вы остаетесь под контролем и можете передать его.</string>
+    <string name="tv_ui_2d648cc58449">Настройки вывода Hi-Res</string>
+    <string name="tv_ui_129daef04d80">Пригласить друзей</string>
+    <string name="tv_ui_f44c1e425996">Присоединяйтесь...</string>
+    <string name="tv_ui_7e3520a97331">Оставить</string>
+    <string name="tv_ui_f9395c6ced70">Выйти из сессии?</string>
+    <string name="tv_ui_7c4268da8669">Слушайте вместе</string>
+    <string name="tv_ui_d76e4269c6ad">Слушайте вместе</string>
+    <string name="tv_ui_e03fc0301d9c">В поисках спикеров...</string>
+    <string name="tv_ui_092f99ea11a3">Минуты</string>
+    <string name="tv_ui_586fa7a8e5c4">А теперь играй</string>
+    <string name="tv_ui_71821cb0dcdc">В верхней панели только кнопка меню.</string>
+    <string name="tv_ui_5cd47f40bcee">Пока ничего не выстроилось в очередь</string>
+    <string name="tv_ui_40d33c87c5e5">Играть следующим</string>
+    <string name="tv_ui_6ff42b75c926">Скорость воспроизведения</string>
+    <string name="tv_ui_857710614f86">Перезагрузка радио и очереди</string>
+    <string name="tv_ui_448ab73ba1c2">Настройка</string>
+    <string name="tv_ui_09ca55ca52d2">Поделиться</string>
+    <string name="tv_ui_060317e18453">Покажите мое имя</string>
+    <string name="tv_ui_8fdd769e7d71">Сигнальный путь</string>
+    <string name="tv_ui_ef29989e4d9e">Таймер сна</string>
+    <string name="tv_ui_952f375412e8">Начинать</string>
+    <string name="tv_ui_8959158a73f8">Начните играть, чтобы увидеть путь от файла к DAC.</string>
+    <string name="tv_ui_9b6a2866ed19">Что не так с этой песней?</string>
+    <string name="tv_ui_419249e6a102">Ваш телефон и динамик должны быть на одном и том же Wi-Fi.</string>
+</resources>

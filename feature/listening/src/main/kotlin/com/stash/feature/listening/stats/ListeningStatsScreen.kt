@@ -248,7 +248,7 @@ fun ListeningStatsScreen(
 private fun HeroCard(s: ListeningStatsState, onOpenDay: (Long) -> Unit) {
     StatsCard(Modifier.padding(start = Gutter, end = Gutter, top = 16.dp)) {
         Text(
-            text = "Time listened",
+            text = androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_e7762c9898dd),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -526,7 +526,7 @@ private fun TopSongsTitle(onPlay: () -> Unit, onSeeAll: () -> Unit) {
         PlayPill(onPlay)
         Spacer(Modifier.width(12.dp))
         Text(
-            text = "See all",
+            text = androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_2941c5ce61f1),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onSeeAll).padding(4.dp),
@@ -771,7 +771,7 @@ private fun DaysCard(s: ListeningStatsState, onOpenDay: (Long) -> Unit) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text("Busiest day", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_6ff51b2f43cb), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
                         ListeningLabels.absoluteDay(busiest.day, s.today),
                         style = MaterialTheme.typography.titleSmall,

@@ -1,0 +1,80 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tidal_access_label">Stash: играйте в своем приложении Tidal</string>
+    <string name="cast_on_browser_line">На %1$s</string>
+    <string name="radio_start_artist">Запуск радиостанции %1$s</string>
+    <string name="radio_failed_player_not_ready">Игрок все еще начинает. Попробуйте еще раз.</string>
+    <string name="radio_failed_no_station">Не могу найти похожих песен для этого.</string>
+    <string name="radio_failed_download_mode">Радиопотоки, переключайтесь на Интернет, чтобы начать.</string>
+    <string name="lt_added_next">Играть в следующий раз в сессии</string>
+    <string name="lt_added_queue">Добавлено в очередь сессии</string>
+    <string name="lt_suggested_to">Предлагается для %1$s</string>
+    <string name="lt_suggested">Предлагается хозяину</string>
+    <plurals name="lt_guest_cap">
+        <item quantity="one">Вы можете подождать песню %1$d. Добавьте больше, когда они играют.</item>
+        <item quantity="other">Вы можете ждать песни %1$d. Добавьте больше, пока они играют.</item>
+        <item quantity="few">Вы можете ждать песни %1$d. Добавьте больше, пока они играют.</item>
+        <item quantity="many">Вы можете ждать песни %1$d. Добавьте больше, пока они играют.</item>
+    </plurals>
+    <string name="lt_queue_full">Очередь сессии полная</string>
+    <string name="lt_suggestions_full">У хозяина все еще есть ваши предложения. Попробуйте еще раз, как только они ответят.</string>
+    <string name="lt_add_waiting">Не подключен прямо сейчас, он войдет, когда ты вернешься.</string>
+    <string name="lt_your_song_skipped_by">Пропущенный %1$s:%2$s не может играть</string>
+    <string name="lt_your_song_skipped">Пропущенный %1$s: хозяин не может играть</string>
+    <string name="lt_stopped_cant_play">Сеанс приостановился: нельзя играть в %1$s</string>
+    <string name="lt_stopped_cant_play_more">Сеанс приостановился: нельзя играть %1$s. Нажмите Play, чтобы попробовать следующую песню.</string>
+    <string name="lt_only_host_changes_song">Только хозяин может изменить песню. Используйте Play рядом, чтобы добавить ее.</string>
+    <string name="session_update_needed">Обновление Stash для участия в сессии</string>
+    <string name="session_couldnt_join">Не смог присоединиться к этой сессии</string>
+    <string name="session_removed">Вы были исключены из этой сессии</string>
+    <string name="session_end_private_first">Конец слушаем вместе</string>
+    <string name="session_leave_first">Оставьте эту сессию первой</string>
+    <string name="session_live_off">Going Live недоступен прямо сейчас</string>
+    <string name="session_your_station_off_air">Ваша станция выключена.</string>
+    <string name="session_not_your_station">Эта станция не твоя.</string>
+    <string name="session_live_blocked">Вы не можете жить в сообществе</string>
+    <string name="session_slow_down">Помедленнее, затем попробуйте еще раз</string>
+    <string name="session_live_failed">Я не могу жить, попробуй еще раз.</string>
+    <string name="session_live_offline">Я не мог выйти в эфир, проверить связь и попробовать еще раз.</string>
+    <string name="session_only_host_changes_song">Только хозяин может изменить песню.</string>
+    <plurals name="session_requests_sent_to">
+        <item quantity="one">Запрос %1$d отправляется в %2$s</item>
+        <item quantity="other">Запросы %1$d отправляются в %2$s</item>
+        <item quantity="few">Запросы %1$d отправляются в %2$s</item>
+        <item quantity="many">Запросы %1$d отправляются в %2$s</item>
+    </plurals>
+    <plurals name="session_requests_sent">
+        <item quantity="one">Запрос %1$d отправлен</item>
+        <item quantity="other">Запросы %1$d отправлены</item>
+        <item quantity="few">Запросы %1$d отправлены</item>
+        <item quantity="many">Запросы %1$d отправлены</item>
+    </plurals>
+    <plurals name="session_requests_cap">
+        <item quantity="one">У вас есть запрос %1$d</item>
+        <item quantity="other">Запросы %1$d ждут вас</item>
+        <item quantity="few">Запросы %1$d ждут вас</item>
+        <item quantity="many">Запросы %1$d ждут вас</item>
+    </plurals>
+    <string name="session_requests_full">Сеанс не может принимать больше запросов прямо сейчас.</string>
+    <string name="session_request_passed">%1$s перешел на %2$s</string>
+    <string name="session_request_passed_unnamed">Хозяин передал %1$s</string>
+    <string name="session_ended_named">Сессия %1$s завершилась</string>
+    <string name="session_ended">Сессия закончилась</string>
+    <string name="session_deck_out">Вы пропустили два поворота, так что вы не на палубе.</string>
+    <string name="auto_live_channel">Ваша станция</string>
+    <string name="auto_live_notice_title">%1$s выходит в эфир</string>
+    <string name="auto_live_notice_text">Ваша станция жила сама по себе. Люди могут настроиться на то, что вы играете.</string>
+    <string name="auto_live_notice_end">Завершающая сессия</string>
+    <plurals name="away_requests_title">
+        <item quantity="one">%d - ожидание</item>
+        <item quantity="other">%d - ожидание</item>
+        <item quantity="few">%d - ожидание</item>
+        <item quantity="many">%d - ожидание</item>
+    </plurals>
+    <string name="away_requests_text">Откройте Stash, чтобы играть в них или пройти.</string>
+    <string name="session_cohosts_full">Сеанс может иметь 3 соведущих</string>
+    <string name="session_request_no_room">Очередь заполнена. Эта просьба все еще ждет.</string>
+    <string name="session_host_reconnecting">%1$s снова подключается. Попробуй еще раз.</string>
+    <string name="session_host_reconnecting_unnamed">Хозяин снова подключается. Попробуй еще раз.</string>
+    <string name="session_off_air">Эта станция не работает.</string>
+</resources>

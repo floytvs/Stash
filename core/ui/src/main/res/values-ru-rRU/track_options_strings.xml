@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="track_options_play_next">Играть следующим</string>
+    <string name="track_options_add_queue">Добавить в очередь</string>
+    <string name="track_options_start_radio">Запустить радио</string>
+    <string name="track_options_save_playlist">Сохранить в плейлист</string>
+    <string name="track_options_remove_download">Удалить загрузку</string>
+    <string name="track_options_download">Скачать</string>
+    <string name="track_options_share">Поделиться</string>
+    <string name="track_options_post_community">Опубликовать в сообществе</string>
+    <string name="track_options_delete">Удалить</string>
+</resources>

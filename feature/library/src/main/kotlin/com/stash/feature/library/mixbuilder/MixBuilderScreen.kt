@@ -279,7 +279,7 @@ fun MixBuilderScreen(
                     onValueChange = viewModel::setSay,
                     placeholder = {
                         Text(
-                            text = "Say it: shoegaze from the 80s",
+                            text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_b60fed91e36b),
                             style = MaterialTheme.typography.titleLarge,
                             color = StashTheme.extendedColors.textTertiary,
                         )
@@ -332,9 +332,9 @@ fun MixBuilderScreen(
         StashModalBottomSheet(onDismissRequest = { allGenres = false }, sheetState = sheet) {
             Column(modifier = Modifier.padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
               Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                Text("All genres", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_09ac5f615d7d), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Text(
-                    text = "Pick one or two. A third takes the place of the first.",
+                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_1c0cf8c999e8),
                     style = MaterialTheme.typography.bodySmall,
                     color = StashTheme.extendedColors.textTertiary,
                     modifier = Modifier.padding(top = 2.dp, bottom = 8.dp),
@@ -365,7 +365,7 @@ fun MixBuilderScreen(
                         .fillMaxWidth()
                         .height(52.dp),
                     shape = RoundedCornerShape(26.dp),
-                ) { Text("Done", style = MaterialTheme.typography.titleSmall) }
+                ) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_e9b450d14bc2), style = MaterialTheme.typography.titleSmall) }
             }
         }
     }
@@ -462,7 +462,7 @@ private fun GenrePane(state: MixBuilderUiState, vm: MixBuilderViewModel, onAll: 
                 .clickable(role = Role.Button, onClick = onAll)
                 .padding(start = 8.dp, top = 8.dp, bottom = 8.dp),
         ) {
-            Text("All genres", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onBackground)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_09ac5f615d7d), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onBackground)
             Icon(Icons.Filled.ChevronRight, null, tint = MaterialTheme.colorScheme.onBackground, modifier = Modifier.size(20.dp))
         }
     }
@@ -546,7 +546,7 @@ private fun WhenPane(
                 modifier = modifier,
             ) {
                 Text(
-                    text = "Any time",
+                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_d7854118cda9),
                     style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                     color = Color.White,
                     modifier = Modifier.align(Alignment.BottomStart).padding(10.dp),
@@ -615,7 +615,7 @@ private fun SongsPane(state: MixBuilderUiState, vm: MixBuilderViewModel) {
     val form = state.form
     if (form.classic) {
         Text(
-            text = "A classic mix doesn't start from songs. Switch Classic off to pick some.",
+            text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_fca92dc184a9),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(vertical = 12.dp),
@@ -733,7 +733,7 @@ private fun SeedTabs(
     when {
         offered == null -> Spacer(Modifier.height(140.dp))
         offered.isEmpty() -> Text(
-            text = "Nothing here yet.",
+            text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_ede1ba2f3e54),
             style = MaterialTheme.typography.bodySmall,
             color = StashTheme.extendedColors.textTertiary,
             modifier = Modifier.padding(vertical = 12.dp),
@@ -844,14 +844,14 @@ private fun Footer(state: MixBuilderUiState, onNext: () -> Unit, onMake: () -> U
                     .clickable(role = Role.Button, onClick = onNext),
             ) {
                 Text(
-                    text = "Skip",
+                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_3da474537ac3),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.padding(horizontal = 48.dp, vertical = 18.dp),
                 )
             }
             !state.canSave -> Text(
-                text = "Pick anything on the way to make a mix",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_207fc4f198cb),
                 style = MaterialTheme.typography.bodyLarge,
                 color = StashTheme.extendedColors.textTertiary,
                 modifier = Modifier.padding(vertical = 22.dp),
@@ -974,9 +974,9 @@ private fun ClassicRow(classic: Boolean, onChange: (Boolean) -> Unit) {
             .padding(top = 4.dp),
     ) {
         Column(Modifier.weight(1f)) {
-            Text("Classic mix", style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_5dd3c74d2683), style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold), color = MaterialTheme.colorScheme.onBackground)
             Text(
-                text = "Picks songs the way it always has",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_46444220c047),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -1259,7 +1259,7 @@ private fun AskStashBot(wide: Boolean, onClick: () -> Unit) {
             if (wide) {
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = "Ask Stash Bot",
+                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_df3f045b061c),
                     style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
                     color = Color.White,
                     maxLines = 1,

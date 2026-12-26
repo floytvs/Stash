@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_ui_6b21fb791ac0">О приложении</string>
+    <string name="tv_ui_11ef20db8515">Назад к сегодняшнему дню</string>
+    <string name="tv_ui_6ff51b2f43cb">Самый тяжелый день</string>
+    <string name="tv_ui_77dfd2135f4d">Отмена</string>
+    <string name="tv_ui_4bd7924000d0">Не могу загрузить старые прослушивания</string>
+    <string name="tv_ui_90ccd6497400">История</string>
+    <string name="tv_ui_6ff99c58723f">История остановлена</string>
+    <string name="tv_ui_526cb7425ab8">меньше</string>
+    <string name="tv_ui_4bab2d8fe13f">Ещё</string>
+    <string name="tv_ui_8dddebed8f1e">Большинство сыграло в этот день</string>
+    <string name="tv_ui_2a7a6b368175">Новые прослушивания не сохраняются и не скраблируются.</string>
+    <string name="tv_ui_5b8c4c98d013">В этот период ничего не слышно.</string>
+    <string name="tv_ui_9ca8d470e49d">Играть в этот день</string>
+    <string name="tv_ui_ecbffcdfade8">Сыграй свои лучшие песни</string>
+    <string name="tv_ui_e963907dac5c">Удалить</string>
+    <string name="tv_ui_d95f5e919a00">Удалить этот день</string>
+    <string name="tv_ui_b3bd0b5a7049">Возобновить</string>
+    <string name="tv_ui_9f5cd8a2e880">Повторить</string>
+    <string name="tv_ui_2941c5ce61f1">Показать все</string>
+    <string name="tv_ui_da7335c8ed0f">Некоторое время прослушивания оценивается по длине песни.</string>
+    <string name="tv_ui_60cca87f0290">Нажмите день, чтобы прыгнуть к нему</string>
+    <string name="tv_ui_e7762c9898dd">Время слушает</string>
+    <string name="tv_ui_60a9b35958fc">Какую песню ты играл больше всего?</string>
+    <string name="tv_ui_31333cdfb4e8">История начинается здесь</string>
+    <string name="tv_ui_0c5d16ef0e10">дни подряд</string>
+    <string name="tv_ui_744da795efe1">раз в один день.</string>
+    <string name="tv_ui_11a572aecafb">Время.</string>
+</resources>

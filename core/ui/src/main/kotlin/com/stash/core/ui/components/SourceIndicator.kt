@@ -85,7 +85,7 @@ fun SourceIndicator(
             Box(Modifier.size(size).clip(CircleShape).background(if (LocalIsDarkTheme.current) LocalDotDark else LocalDotLight))
             if (showLabel) {
                 Text(
-                    text = "Local",
+                    text = androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_dc99d54d9990),
                     style = MaterialTheme.typography.labelSmall,
                     color = extendedColors.textTertiary,
                 )
@@ -96,7 +96,7 @@ fun SourceIndicator(
             Box(Modifier.size(size).clip(CircleShape).background(extendedColors.cyan))
             if (showLabel) {
                 Text(
-                    text = "Cloud",
+                    text = androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_b2efeaa1a7d6),
                     style = MaterialTheme.typography.labelSmall,
                     color = extendedColors.textTertiary,
                 )

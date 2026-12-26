@@ -87,7 +87,7 @@ fun OnThisDeviceTab(
             TextButton(onClick = { showFolders = true }) {
                 Icon(Icons.Filled.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Folders")
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_19adc47be34b))
             }
         }
         if (scanning) {
@@ -118,7 +118,7 @@ fun OnThisDeviceTab(
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    TextButton(onClick = onClearSearch) { Text("Clear search") }
+                    TextButton(onClick = onClearSearch) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_67300d0fed7c)) }
                 } else {
                     Text(
                         text = if (folders.isEmpty()) "Pick the folders to scan for music" else "No songs found in your folders",

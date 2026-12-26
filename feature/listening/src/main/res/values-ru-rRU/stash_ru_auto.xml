@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="listening_title">Ты слушаешь.</string>
+    <string name="listening_open">Открой свое слушание</string>
+    <string name="listening_recent_album">Альбом:%1$s</string>
+    <plurals name="listening_recent_playlist">
+        <item quantity="one">Плейлист;%d песня</item>
+        <item quantity="other">Playlist •%d песни</item>
+        <item quantity="few">Playlist •%d песни</item>
+        <item quantity="many">Playlist •%d песни</item>
+    </plurals>
+    <string name="listening_recent_stream_playlist">Плейлист:%1$s</string>
+    <string name="listening_recent_stream_playlist_plain">Плейлист</string>
+    <string name="listening_recent_song">Исполнитель:%1$s</string>
+    <string name="listening_recent_liked">Любимые треки</string>
+    <string name="listening_recent_playing">Играть</string>
+    <string name="listening_week_eyebrow">Последние 7 дней</string>
+    <string name="listening_about">о</string>
+    <string name="listening_week_nothing">Ничего за последние 7 дней</string>
+    <string name="listening_week_spoken">Последние 7 дней %1$s слушал.%2$s. Открывает прослушивание.</string>
+    <plurals name="listening_stat_plays">
+        <item quantity="one">играть</item>
+        <item quantity="other">играть</item>
+        <item quantity="few">играть</item>
+        <item quantity="many">играть</item>
+    </plurals>
+    <plurals name="listening_stat_songs">
+        <item quantity="one">песня</item>
+        <item quantity="other">песни</item>
+        <item quantity="few">песни</item>
+        <item quantity="many">песни</item>
+    </plurals>
+    <plurals name="listening_stat_artists">
+        <item quantity="one">художник</item>
+        <item quantity="other">художники</item>
+        <item quantity="few">художники</item>
+        <item quantity="many">художники</item>
+    </plurals>
+    <plurals name="listening_stat_streak">
+        <item quantity="one">полоса дня</item>
+        <item quantity="other">полоса дней</item>
+        <item quantity="few">полоса дней</item>
+        <item quantity="many">полоса дней</item>
+    </plurals>
+    <plurals name="listening_week_streak">
+        <item quantity="one">%1$s - дневной цикл</item>
+        <item quantity="other">%1$s - дневной цикл</item>
+        <item quantity="few">%1$s - дневной цикл</item>
+        <item quantity="many">%1$s - дневной цикл</item>
+    </plurals>
+    <string name="listening_door_top">Топ песен</string>
+    <string name="listening_door_top_range">30 дней</string>
+    <string name="listening_door_top_none">Ничего за 30 дней</string>
+    <string name="listening_door_top_spoken">Лучшие песни, последние 30 дней. Номер 1:%1$s.</string>
+    <string name="listening_door_top_none_spoken">Лучшие песни, последние 30 дней.</string>
+    <string name="listening_door_history">История</string>
+    <string name="listening_history_paused">Задержанный</string>
+    <plurals name="listening_history_today">
+        <item quantity="one">%d играет сегодня</item>
+        <item quantity="other">%d играет сегодня</item>
+        <item quantity="few">%d играет сегодня</item>
+        <item quantity="many">%d играет сегодня</item>
+    </plurals>
+    <string name="listening_history_last_played">Последний раз играл в %1$s</string>
+    <string name="listening_door_history_spoken">История,%1$s.</string>
+    <string name="recap_door_title">Ваш %1$s</string>
+    <string name="recap_door_title_so_far">Ваш %1$s до сих пор</string>
+    <string name="recap_door_eyebrow">Резюме</string>
+    <string name="recap_door_eyebrow_watch">Следи за своей репликой.</string>
+    <string name="recap_door_cd">%1$s,%2$s. Открой свой отзыв.</string>
+</resources>

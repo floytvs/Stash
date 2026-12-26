@@ -183,14 +183,14 @@ internal fun PostConfirmSheet(
         properties = sheetBarsFollow(StashTheme.extendedColors.elevatedSurface),
     ) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 32.dp)) {
-            Text("Post to Community", style = MaterialTheme.typography.titleLarge)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.community.R.string.tv_ui_dbe3f7074caa), style = MaterialTheme.typography.titleLarge)
             Spacer(Modifier.height(16.dp))
             when (val s = state) {
                 PostComposerViewModel.UiState.Loading -> CircularProgressIndicator(Modifier.align(Alignment.CenterHorizontally))
                 is PostComposerViewModel.UiState.Problem -> {
                     Text(s.message, style = MaterialTheme.typography.bodyLarge)
                     Spacer(Modifier.height(16.dp))
-                    TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text("OK") }
+                    TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.End)) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.community.R.string.tv_ui_9ce3bd4224c8)) }
                 }
                 is PostComposerViewModel.UiState.Ready -> ReadyContent(
                     s,
@@ -242,7 +242,7 @@ private fun ReadyContent(
         OutlinedTextField(
             value = name,
             onValueChange = { name = it.take(40) },
-            label = { Text("Show my name as") },
+            label = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.community.R.string.tv_ui_060317e18453)) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -274,10 +274,10 @@ private fun ReadyContent(
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
     }
-    if (s.seeMyPosts) TextButton(onClick = onSeeMyPosts) { Text("See my posts") }
+    if (s.seeMyPosts) TextButton(onClick = onSeeMyPosts) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.community.R.string.tv_ui_509007cf56a9)) }
     Spacer(Modifier.height(16.dp))
     Button(onClick = { onPost(name) }, enabled = !s.posting && s.me?.blocked != true, modifier = Modifier.fillMaxWidth()) {
         Text(if (s.posting) "Posting…" else "Post")
     }
-    TextButton(onClick = onDismiss, enabled = !s.posting, modifier = Modifier.fillMaxWidth()) { Text("Cancel") }
+    TextButton(onClick = onDismiss, enabled = !s.posting, modifier = Modifier.fillMaxWidth()) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.community.R.string.tv_ui_77dfd2135f4d)) }
 }

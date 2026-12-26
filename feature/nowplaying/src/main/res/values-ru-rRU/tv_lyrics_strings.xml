@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_lyrics_try_again">Повторить</string>
+    <string name="tv_lyrics_options">Настройки текста</string>
+    <string name="tv_lyrics_sync_offset">Сдвиг синхронизации</string>
+    <string name="tv_lyrics_live_line">Строка текста на обложке</string>
+    <string name="tv_lyrics_adjust_sync">Синхронизация текста</string>
+    <string name="tv_lyrics_sync_explain">Положительное значение задерживает текст, отрицательное показывает его раньше.</string>
+    <string name="tv_lyrics_further">Точное значение:</string>
+    <string name="tv_lyrics_seconds">Секунды</string>
+    <string name="tv_lyrics_set">Установить</string>
+    <string name="tv_lyrics_reset">Сбросить до 0</string>
+    <string name="tv_lyrics_done">Готово</string>
+    <string name="tv_lyrics_cover">Вернуться к обложке</string>
+    <string name="tv_lyrics_apply_output">Применить ко всем трекам на %1$s</string>
+    <string name="tv_lyrics_for_output">Для всех треков на %1$s</string>
+    <string name="tv_lyrics_song_offset">У этого трека свой сдвиг: %1$s.</string>
+    <string name="tv_lyrics_output_offset">%1$s добавляет %2$s ко всем трекам.</string>
+</resources>

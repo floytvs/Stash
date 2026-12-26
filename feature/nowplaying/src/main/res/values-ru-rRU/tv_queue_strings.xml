@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_queue_title">Очередь</string>
+    <string name="tv_queue_up_next">Далее</string>
+    <string name="tv_queue_undo">Отменить</string>
+    <string name="tv_queue_removed">Удалено: %1$s</string>
+    <string name="tv_queue_remove">Удалить из очереди</string>
+    <string name="tv_queue_move_up">Переместить выше</string>
+    <string name="tv_queue_move_down">Переместить ниже</string>
+    <string name="tv_queue_track_options">Действия с треком</string>
+    <string name="tv_queue_drag">Перетащите для перемещения</string>
+    <string name="tv_queue_move">Переместить трек</string>
+    <string name="tv_queue_empty">Больше нет треков</string>
+    <string name="tv_queue_position">Новая позиция: %1$d из %2$d</string>
+    <string name="tv_queue_move_hint">Нажимайте вверх/вниз на пульте, затем OK.</string>
+    <string name="tv_queue_confirm">Подтвердить</string>
+    <string name="tv_queue_cancel">Отмена</string>
+    <string name="tv_queue_source_library">Медиатека</string>
+    <string name="tv_queue_source_liked">Любимые треки</string>
+    <string name="tv_queue_source_search">Поиск</string>
+    <string name="tv_queue_source_device">На устройстве</string>
+    <string name="tv_queue_source_radio">Радио: %1$s</string>
+    <string name="tv_queue_playing_from">Источник: %1$s</string>
+    <string name="tv_queue_count">%1$d из %2$d треков</string>
+    <string name="tv_queue_tv_hint">Выберите ≡ для перемещения</string>
+    <string name="tv_queue_drag_hint">Перетащите ≡ для перемещения</string>
+    <string name="tv_queue_close">Закрыть</string>
+    <string name="tv_queue_now_playing">Сейчас играет</string>
+    <string name="tv_queue_more">Ещё треков: %1$s</string>
+    <string name="tv_play_on_this_tv">Этот телевизор</string>
+</resources>

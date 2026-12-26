@@ -34,6 +34,16 @@ import androidx.compose.material.icons.filled.GraphicEq
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import com.stash.core.ui.components.tvFocusRing
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -151,6 +161,7 @@ fun QueueBottomSheet(
      */
     onPlayOnPhone: ((index: Int) -> Unit)? = null,
 ) {
+    val isTv = LocalContext.current.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     // The sheet is its own window, so its snackbar lives in it (see the host at the bottom).
     val snackbarHostState = remember { SnackbarHostState() }
@@ -167,6 +178,11 @@ fun QueueBottomSheet(
     // through the rows, and let a removed row's state leak into its successor.
     // Filled synchronously so the sheet doesn't open on an empty frame.
     val upcomingSource = queue.drop(currentIndex + 1)
+    var tvMove by remember { mutableStateOf<TvQueueMove?>(null) }
+    // Never use stale positions if playback advanced or the queue changed while the dialog was open.
+    LaunchedEffect(queue, currentIndex, isShuffleEnabled) {
+        tvMove?.let { if (it.queue != queue || it.current != currentIndex || isShuffleEnabled) tvMove = null }
+    }
     val localQueue = remember { mutableStateListOf<QueueEntry>().apply { addAll(queueEntries(upcomingSource)) } }
 
     // Sync local queue with source when not dragging. resyncTick replays a sync
@@ -210,7 +226,8 @@ fun QueueBottomSheet(
                 trackCount = songsBefore + queue.size + songsAfter,
                 // A big queue's own count: after a repeat-all wrap no song is "before" the window.
                 currentIndex = if (orderPosition >= 0) orderPosition else songsBefore + currentIndex,
-                sourceLabel = source.displayLabel,
+                sourceLabel = localizedQueueSource(source),
+                isTv = isTv,
                 showDragHint = !isShuffleEnabled,
                 onClose = onDismiss,
                 playingOn = playingOn,
@@ -222,7 +239,7 @@ fun QueueBottomSheet(
 
             if (localQueue.isNotEmpty()) {
                 Text(
-                    text = "Up Next",
+                    text = stringResource(R.string.tv_queue_up_next),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(start = 20.dp, top = 16.dp, bottom = 8.dp),
@@ -232,6 +249,7 @@ fun QueueBottomSheet(
             val phoneOnlyLabel = stringResource(R.string.play_on_queue_phone_only)
             val resources = LocalContext.current.resources
             val playOnPhoneLabel = stringResource(R.string.play_on_queue_play_here)
+            val undoLabel = stringResource(R.string.tv_queue_undo)
             var dragOffsetY by remember { mutableFloatStateOf(0f) }
             var itemHeight by remember { mutableIntStateOf(0) }
 
@@ -256,8 +274,8 @@ fun QueueBottomSheet(
                     scope.launch {
                         snackbarHostState.currentSnackbarData?.dismiss()
                         val result = snackbarHostState.showSnackbar(
-                            message = "Removed ${track.title}",
-                            actionLabel = "Undo",
+                            message = resources.getString(R.string.tv_queue_removed, track.title),
+                            actionLabel = undoLabel,
                             duration = SnackbarDuration.Long,
                         )
                         if (result == SnackbarResult.ActionPerformed) restore(index, track)
@@ -391,7 +409,7 @@ fun QueueBottomSheet(
                                 .offset { IntOffset(swipeX.roundToInt(), 0) }
                                 .draggable(
                                     orientation = Orientation.Horizontal,
-                                    enabled = draggedIdx < 0 && !listState.isScrollInProgress,
+                                    enabled = !isTv && draggedIdx < 0 && !listState.isScrollInProgress,
                                     state = rememberDraggableState { delta -> swipeX += delta },
                                     onDragStopped = {
                                         if (rowWidthPx > 0 && abs(swipeX) > rowWidthPx / 2f) {
@@ -413,6 +431,7 @@ fun QueueBottomSheet(
                                     if (isDragging) MaterialTheme.colorScheme.surfaceVariant
                                     else MaterialTheme.colorScheme.surface,
                                 )
+                                .tvFocusRing()
                                 .clickable {
                                     if (dimmed) {
                                         scope.launch {
@@ -431,11 +450,11 @@ fun QueueBottomSheet(
                                 }
                                 .semantics {
                                     customActions = buildList {
-                                        add(CustomAccessibilityAction("Remove from queue") { removeEntry() })
+                                        add(CustomAccessibilityAction(resources.getString(R.string.tv_queue_remove)) { removeEntry() })
                                         // No reordering under shuffle (#468), as for the drag handle.
                                         if (!isShuffleEnabled) {
-                                            add(CustomAccessibilityAction("Move up") { moveEntry(-1) })
-                                            add(CustomAccessibilityAction("Move down") { moveEntry(1) })
+                                            add(CustomAccessibilityAction(resources.getString(R.string.tv_queue_move_up)) { moveEntry(-1) })
+                                            add(CustomAccessibilityAction(resources.getString(R.string.tv_queue_move_down)) { moveEntry(1) })
                                         }
                                     }
                                 }
@@ -486,11 +505,11 @@ fun QueueBottomSheet(
                                 IconButton(
                                     onClick = { menuTrack = track },
                                     enabled = !isDragging,
-                                    modifier = Modifier.size(40.dp),
+                                    modifier = Modifier.size(48.dp).tvFocusRing(RoundedCornerShape(24.dp)),
                                 ) {
                                     Icon(
                                         imageVector = Icons.Default.MoreVert,
-                                        contentDescription = "Track options",
+                                        contentDescription = stringResource(R.string.tv_queue_track_options),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(20.dp),
                                     )
@@ -500,6 +519,17 @@ fun QueueBottomSheet(
                             // rewrite Media3's shuffle order, so a drag would move nothing.
                             if (isShuffleEnabled) {
                                 androidx.compose.foundation.layout.Spacer(modifier = Modifier.size(48.dp))
+                            } else if (isTv) {
+                                IconButton(
+                                    onClick = {
+                                        val index = localQueue.indexOfFirst { it.uid == entry.uid }
+                                        if (index >= 0) tvMove = TvQueueMove(queue.toList(), currentIndex, index, track.shownTitle)
+                                    },
+                                    enabled = localQueue.size > 1,
+                                    modifier = Modifier.size(48.dp).tvFocusRing(RoundedCornerShape(24.dp)),
+                                ) {
+                                    Icon(Icons.Default.DragHandle, stringResource(R.string.tv_queue_move), modifier = Modifier.size(24.dp))
+                                }
                             } else Box(
                                 modifier = Modifier
                                     .size(48.dp)
@@ -565,7 +595,7 @@ fun QueueBottomSheet(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.DragHandle,
-                                    contentDescription = "Drag to reorder",
+                                    contentDescription = stringResource(R.string.tv_queue_drag),
                                     tint = if (isDragging) MaterialTheme.colorScheme.primary
                                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                     modifier = Modifier.size(24.dp),
@@ -578,7 +608,7 @@ fun QueueBottomSheet(
                 if (songsAfter > 0) {
                     item(key = "more-after") {
                         Text(
-                            text = moreSongsLabel(songsAfter),
+                            text = stringResource(R.string.tv_queue_more, java.text.NumberFormat.getIntegerInstance().format(songsAfter)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 12.dp),
@@ -595,7 +625,7 @@ fun QueueBottomSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = if (songsAfter > 0) moreSongsLabel(songsAfter) else "No upcoming tracks",
+                        text = if (songsAfter > 0) stringResource(R.string.tv_queue_more, java.text.NumberFormat.getIntegerInstance().format(songsAfter)) else stringResource(R.string.tv_queue_empty),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -616,6 +646,20 @@ fun QueueBottomSheet(
                 Snackbar(snackbarData = data, modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
             }
         }
+    }
+
+    tvMove?.let { move ->
+        TvQueueMoveDialog(
+            move = move,
+            onDismiss = { tvMove = null },
+            onConfirm = { target ->
+                if (!isShuffleEnabled && move.current == currentIndex && move.queue == queue &&
+                    target in upcomingSource.indices && target != move.from) {
+                    onMoveTrack(currentIndex + 1 + move.from, currentIndex + 1 + target)
+                }
+                tvMove = null
+            },
+        )
     }
 
     // ── Per-track options, opened over the queue by a row's ⋮ ────────────────
@@ -662,12 +706,60 @@ internal fun queueEntries(tracks: List<Track>): List<QueueEntry> {
     return tracks.map { t -> QueueEntry("${t.id}:${copies.merge(t.id, 1) { a, b -> a + b }}", t) }
 }
 
+
+private data class TvQueueMove(val queue: List<Track>, val current: Int, val from: Int, val title: String)
+
+@Composable
+private fun TvQueueMoveDialog(move: TvQueueMove, onDismiss: () -> Unit, onConfirm: (Int) -> Unit) {
+    var target by remember(move) { mutableIntStateOf(move.from) }
+    val last = move.queue.size - move.current - 2
+    val confirmFocus = remember { FocusRequester() }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.tv_queue_move)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(move.title)
+                Text(stringResource(R.string.tv_queue_position, target + 1, last + 1))
+                Text(stringResource(R.string.tv_queue_move_hint))
+            }
+        },
+        confirmButton = {
+            LaunchedEffect(move) { withFrameNanos { }; confirmFocus.requestFocus() }
+            TextButton(
+                onClick = { onConfirm(target) },
+                modifier = Modifier.focusRequester(confirmFocus).tvFocusRing().onPreviewKeyEvent { event ->
+                    val step = when (event.key) {
+                        Key.DirectionUp -> -1
+                        Key.DirectionDown -> 1
+                        else -> return@onPreviewKeyEvent false
+                    }
+                    if (event.type == KeyEventType.KeyDown) target = (target + step).coerceIn(0, last)
+                    true
+                },
+            ) { Text(stringResource(R.string.tv_queue_confirm)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss, modifier = Modifier.tvFocusRing()) { Text(stringResource(R.string.tv_queue_cancel)) } },
+    )
+}
+
+@Composable
+private fun localizedQueueSource(source: PlaybackSource): String = when (source) {
+    PlaybackSource.Library -> stringResource(R.string.tv_queue_source_library)
+    is PlaybackSource.Liked -> stringResource(R.string.tv_queue_source_liked) + if (source.filter == "ALL") "" else " (${source.filter.lowercase().replaceFirstChar { it.uppercase() }})"
+    PlaybackSource.Search -> stringResource(R.string.tv_queue_source_search)
+    PlaybackSource.AllSongs -> stringResource(R.string.tv_queue_source_device)
+    is PlaybackSource.Radio -> stringResource(R.string.tv_queue_source_radio, source.label)
+    else -> source.displayLabel
+}
+
 @Composable
 private fun QueueHeader(
     trackCount: Int,
     currentIndex: Int,
     sourceLabel: String,
     showDragHint: Boolean,
+    isTv: Boolean,
     onClose: () -> Unit,
     playingOn: String? = null,
 ) {
@@ -678,10 +770,10 @@ private fun QueueHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text("Queue", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.tv_queue_title), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             if (sourceLabel.isNotBlank()) {
                 Text(
-                    "Playing from $sourceLabel",
+                    stringResource(R.string.tv_queue_playing_from, sourceLabel),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -699,7 +791,7 @@ private fun QueueHeader(
             }
             if (trackCount > 0) {
                 Text(
-                    "${currentIndex + 1} of $trackCount tracks",
+                    stringResource(R.string.tv_queue_count, currentIndex + 1, trackCount),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -708,13 +800,13 @@ private fun QueueHeader(
         // Shuffle turns dragging off (the handle is hidden), so the hint goes too.
         if (showDragHint) {
             Text(
-                "Drag ≡ to reorder",
+                stringResource(if (isTv) R.string.tv_queue_tv_hint else R.string.tv_queue_drag_hint),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
             )
         }
-        IconButton(onClick = onClose) {
-            Icon(Icons.Default.Close, "Close", Modifier.size(24.dp))
+        IconButton(onClick = onClose, modifier = Modifier.tvFocusRing(RoundedCornerShape(24.dp))) {
+            Icon(Icons.Default.Close, stringResource(R.string.tv_queue_close), Modifier.size(24.dp))
         }
     }
 }
@@ -757,7 +849,7 @@ private fun CurrentTrackRow(track: Track, accentColor: Color) {
             )
         }
         Spacer(Modifier.width(8.dp))
-        Icon(Icons.Default.GraphicEq, "Now playing", tint = accentColor, modifier = Modifier.size(20.dp))
+        Icon(Icons.Default.GraphicEq, stringResource(R.string.tv_queue_now_playing), tint = accentColor, modifier = Modifier.size(20.dp))
     }
 }
 

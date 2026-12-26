@@ -307,7 +307,7 @@ private fun ColumnScope.IntroCard(card: RecapCard.Intro, period: RecapPeriod, co
     Column(Modifier.rise(appear(mode, 350)).clearAndSetSemantics { contentDescription = voice.introSentence(card.plays) }) {
         Text(voice.introLead, style = RecapType.body.copy(fontSize = 22.sp), color = RecapInk.secondary)
         Text("%,d".format(count), style = RecapType.huge, color = colors.accent, maxLines = 1)
-        Text("times.", style = RecapType.body.copy(fontSize = 22.sp), color = RecapInk.secondary)
+        Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_11a572aecafb), style = RecapType.body.copy(fontSize = 22.sp), color = RecapInk.secondary)
     }
     Spacer(Modifier.weight(1f))
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -508,7 +508,7 @@ private fun ColumnScope.QuizCard(
     Spacer(Modifier.weight(0.7f))
     Eyebrow("Quick question", Modifier.rise(appear(mode, 0)))
     Spacer(Modifier.height(8.dp))
-    Text("Which song did you play the most?", style = RecapType.statement, color = RecapInk.primary, modifier = Modifier.rise(appear(mode, 120)))
+    Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_60a9b35958fc), style = RecapType.statement, color = RecapInk.primary, modifier = Modifier.rise(appear(mode, 120)))
     Spacer(Modifier.height(24.dp))
     card.options.forEachIndexed { i, song ->
         val correct = i == card.correctIndex
@@ -639,7 +639,7 @@ private fun ColumnScope.OnRepeatCard(card: RecapCard.OnRepeat, colors: CardColor
     }
     Spacer(Modifier.height(10.dp))
     Text("$count", style = RecapType.huge.copy(fontSize = 136.sp, lineHeight = 132.sp), color = colors.accent)
-    Text("times in one day.", style = RecapType.statement.copy(fontSize = 30.sp), color = RecapInk.primary)
+    Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_744da795efe1), style = RecapType.statement.copy(fontSize = 30.sp), color = RecapInk.primary)
     Spacer(Modifier.weight(1.2f))
 }
 
@@ -689,7 +689,7 @@ private fun ColumnScope.StreakCard(card: RecapCard.Streak, colors: CardColors, m
         Row(verticalAlignment = Alignment.Bottom) {
             Text("$n", style = RecapType.huge, color = colors.accent)
             Spacer(Modifier.width(12.dp))
-            Text("days in a row", style = RecapType.statement.copy(fontSize = 28.sp), color = RecapInk.primary, modifier = Modifier.padding(bottom = 18.dp))
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_0c5d16ef0e10), style = RecapType.statement.copy(fontSize = 28.sp), color = RecapInk.primary, modifier = Modifier.padding(bottom = 18.dp))
         }
         Text(ListeningLabels.rangeCaption(s.fromDay, s.toDay, card.today), style = RecapType.small, color = RecapInk.tertiary)
         if (card.busiest != null) {
@@ -707,7 +707,7 @@ private fun ColumnScope.StreakCard(card: RecapCard.Streak, colors: CardColors, m
             Text(daySummary(b.plays, b.listenedMs, card.estimated), style = RecapType.body, color = RecapInk.secondary)
             card.busiestSong?.let { s ->
                 Spacer(Modifier.height(18.dp))
-                Text("Most played that day", style = RecapType.small, color = RecapInk.tertiary)
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_8dddebed8f1e), style = RecapType.small, color = RecapInk.tertiary)
                 Spacer(Modifier.height(8.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RecapArt(s.art(), 48.dp, RoundedCornerShape(8.dp))
@@ -721,7 +721,7 @@ private fun ColumnScope.StreakCard(card: RecapCard.Streak, colors: CardColors, m
             // The day's song was already an earlier card's hero: the day's top songs as covers.
             if (card.busiestSong == null && card.dayTop.isNotEmpty()) {
                 Spacer(Modifier.height(18.dp))
-                Text("Most played that day", style = RecapType.small, color = RecapInk.tertiary)
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_8dddebed8f1e), style = RecapType.small, color = RecapInk.tertiary)
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     card.dayTop.forEach { s ->
@@ -778,7 +778,7 @@ private fun ColumnScope.SummaryPoster(card: RecapCard.Summary, period: RecapPeri
     Spacer(Modifier.weight(0.5f))
     Text(card.title, style = RecapType.statement.copy(fontSize = 28.sp, lineHeight = 32.sp), color = RecapInk.primary, maxLines = 2)
     Spacer(Modifier.height(14.dp))
-    if (card.estimated) Text("About", style = RecapType.small, color = RecapInk.tertiary)
+    if (card.estimated) Text(androidx.compose.ui.res.stringResource(com.stash.feature.listening.R.string.tv_ui_6b21fb791ac0), style = RecapType.small, color = RecapInk.tertiary)
     Row(verticalAlignment = Alignment.Bottom) {
         Text("%,d".format(value), style = RecapType.big.copy(fontSize = 60.sp, lineHeight = 60.sp), color = colors.accent)
         Spacer(Modifier.width(10.dp))

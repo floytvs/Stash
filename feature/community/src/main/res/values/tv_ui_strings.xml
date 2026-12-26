@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_ui_77dfd2135f4d">Cancel</string>
+    <string name="tv_ui_dc953c575733">Nothing to post yet. Play a song or make a playlist first.</string>
+    <string name="tv_ui_9ce3bd4224c8">OK</string>
+    <string name="tv_ui_dbe3f7074caa">Post to Community</string>
+    <string name="tv_ui_509007cf56a9">See my posts</string>
+    <string name="tv_ui_060317e18453">Show my name as</string>
+    <string name="tv_ui_446e6f7ead78">What are you digging?</string>
+    <string name="tv_ui_ccad4e7ac715">Your playlists and mixes, then recent songs</string>
+</resources>

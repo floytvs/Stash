@@ -153,7 +153,7 @@ private fun Ready(
                 ) { Icon(Icons.Default.MusicNote, contentDescription = null, tint = Color(0xFF0D0D18).copy(alpha = 0.6f)) }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    Text("NOW PLAYING", style = MaterialTheme.typography.labelSmall, color = muted, fontWeight = FontWeight.Bold)
+                    Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_586fa7a8e5c4), style = MaterialTheme.typography.labelSmall, color = muted, fontWeight = FontWeight.Bold)
                     Text(t.title, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(t.artist, style = MaterialTheme.typography.bodySmall, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
@@ -164,7 +164,7 @@ private fun Ready(
             OutlinedTextField(
                 value = viewModel.name,
                 onValueChange = viewModel::onNameChange,
-                label = { Text("Show my name as") },
+                label = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_060317e18453)) },
                 singleLine = true,
                 enabled = !viewModel.joining,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Go),
@@ -186,7 +186,7 @@ private fun Ready(
                     color = androidx.compose.material3.LocalContentColor.current,
                 )
                 Spacer(Modifier.width(10.dp))
-                Text("Joining…")
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_f44c1e425996))
             } else {
                 Text(if (here) "Open the session" else "Join")
             }

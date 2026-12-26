@@ -95,7 +95,7 @@ fun SaveToPlaylistSheet(
         // Title + divider stay above the scroll region so the user always
         // knows what sheet they're on.
         Text(
-            text = "Save to Playlist",
+            text = androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_3a9775dbdde3),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
@@ -138,7 +138,7 @@ fun SaveToPlaylistSheet(
                     )
                     Spacer(modifier = Modifier.width(16.dp))
                     Text(
-                        text = "Create New Playlist",
+                        text = androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_9f272946359c),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -217,12 +217,12 @@ fun CreatePlaylistDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Create Playlist") },
+        title = { Text(androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_86374904edba)) },
         text = {
             OutlinedTextField(
                 value = name,
                 onValueChange = { name = it },
-                label = { Text("Playlist name") },
+                label = { Text(androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_544f7553c85a)) },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -232,12 +232,12 @@ fun CreatePlaylistDialog(
                 onClick = { onConfirm(name.trim()) },
                 enabled = name.isNotBlank(),
             ) {
-                Text("Create")
+                Text(androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_6e157c5da441))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_77dfd2135f4d))
             }
         },
     )

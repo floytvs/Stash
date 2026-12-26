@@ -20,6 +20,8 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.Tv
+import com.stash.core.ui.components.tvFocusRing
 import androidx.compose.material.icons.filled.Speaker
 import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.CircularProgressIndicator
@@ -134,8 +136,8 @@ internal fun CastSheet(
             )
 
             OutputRow(
-                icon = Icons.Default.PhoneAndroid,
-                name = stringResource(R.string.play_on_this_phone),
+                icon = if (context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)) Icons.Default.Tv else Icons.Default.PhoneAndroid,
+                name = stringResource(if (context.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)) R.string.tv_play_on_this_tv else R.string.play_on_this_phone),
                 status = null,
                 current = !playOn.elsewhere,
                 onClick = {
@@ -318,7 +320,8 @@ private fun OutputRow(
         modifier = Modifier
             .fillMaxWidth()
             .alpha(if (enabled) 1f else 0.5f)
-            .clickable(enabled = enabled && !current, onClick = onClick)
+            .tvFocusRing()
+            .clickable(enabled = enabled && (!current || androidx.compose.ui.platform.LocalContext.current.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)), onClick = onClick)
             .padding(horizontal = 20.dp, vertical = if (status == null) 14.dp else 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -379,10 +382,10 @@ private fun SpeakerList(speakers: List<CastDevice>, onPick: (CastDevice) -> Unit
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 12.dp)) {
             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
             Spacer(Modifier.width(16.dp))
-            Text("Looking for speakers…", style = MaterialTheme.typography.bodyLarge)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_e03fc0301d9c), style = MaterialTheme.typography.bodyLarge)
         }
         Text(
-            text = "Your phone and the speaker need to be on the same Wi-Fi.",
+            text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_419249e6a102),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

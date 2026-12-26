@@ -96,9 +96,9 @@ internal fun CommunityPicker(onPick: (PostTarget) -> Unit, onDismiss: () -> Unit
         properties = sheetBarsFollow(StashTheme.extendedColors.elevatedSurface),
     ) {
         Column(Modifier.padding(horizontal = 20.dp)) {
-            Text("What are you digging?", style = MaterialTheme.typography.titleLarge)
+            Text(androidx.compose.ui.res.stringResource(com.stash.feature.community.R.string.tv_ui_446e6f7ead78), style = MaterialTheme.typography.titleLarge)
             Text(
-                "Your playlists and mixes, then recent songs",
+                androidx.compose.ui.res.stringResource(com.stash.feature.community.R.string.tv_ui_ccad4e7ac715),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -117,7 +117,7 @@ internal fun CommunityPicker(onPick: (PostTarget) -> Unit, onDismiss: () -> Unit
             if (!state.loading && state.playlists.isEmpty() && state.songs.isEmpty()) {
                 item {
                     Text(
-                        "Nothing to post yet. Play a song or make a playlist first.",
+                        androidx.compose.ui.res.stringResource(com.stash.feature.community.R.string.tv_ui_dc953c575733),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(20.dp),

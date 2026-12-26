@@ -55,7 +55,7 @@ fun LikeDestinationSheet(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
-                text = "Save to…",
+                text = androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_8f5f925ea936),
                 style = MaterialTheme.typography.titleMedium,
             )
             Spacer(modifier = Modifier.height(8.dp))
@@ -97,7 +97,7 @@ fun LikeDestinationSheet(
                 },
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                Text("Save")
+                Text(androidx.compose.ui.res.stringResource(com.stash.core.ui.R.string.tv_ui_efc007a393f6))
             }
         }
     }

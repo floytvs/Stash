@@ -178,7 +178,7 @@ fun AlbumDiscoveryScreen(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
-                                    text = "No tracks available",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_4e0e293a2bc9),
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -264,7 +264,7 @@ fun AlbumDiscoveryScreen(
             val count = state.downloadConfirmQueue.size
             AlertDialog(
                 onDismissRequest = vm::onDownloadAllDismissed,
-                title = { Text("Download all?") },
+                title = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_7e1e90a15eb4)) },
                 text = {
                     Text(
                         text = if (count == 0) {
@@ -276,14 +276,14 @@ fun AlbumDiscoveryScreen(
                 },
                 confirmButton = {
                     if (count == 0) {
-                        TextButton(onClick = vm::onDownloadAllDismissed) { Text("OK") }
+                        TextButton(onClick = vm::onDownloadAllDismissed) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_9ce3bd4224c8)) }
                     } else {
-                        Button(onClick = vm::onDownloadAllConfirmed) { Text("Download") }
+                        Button(onClick = vm::onDownloadAllConfirmed) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_a479c9c34e87)) }
                     }
                 },
                 dismissButton = {
                     if (count != 0) {
-                        TextButton(onClick = vm::onDownloadAllDismissed) { Text("Cancel") }
+                        TextButton(onClick = vm::onDownloadAllDismissed) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_77dfd2135f4d)) }
                     }
                 },
             )

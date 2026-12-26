@@ -4,6 +4,8 @@ import com.stash.core.ui.components.tvFocusRing
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.isImeVisible
@@ -519,6 +521,7 @@ private fun PickerItem(pick: RadioPick, picked: Boolean, enabled: Boolean, onTog
     Column(
         modifier
             .clip(RoundedCornerShape(10.dp))
+            .tvFocusRing()
             .toggleable(value = picked, enabled = enabled, role = Role.Checkbox, onValueChange = { onToggle() })
             .graphicsLayer { alpha = if (enabled) 1f else 0.4f },
     ) {
@@ -589,6 +592,7 @@ private fun DepthTile(
             .clip(shape)
             .background(on.copy(alpha = if (isOn) 0.08f else 0.04f))
             .border(if (isOn) 2.dp else 1.dp, if (isOn) on else on.copy(alpha = 0.12f), shape)
+            .tvFocusRing(shape)
             .selectable(selected = isOn, role = Role.RadioButton, onClick = { onDepth(depth) })
             .padding(horizontal = 6.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -640,6 +644,7 @@ private fun CoverFan(covers: List<String>, spread: Int) {
 @Composable
 private fun FirstUp(preview: RadioPreviewState) {
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
+    val isTv = LocalContext.current.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
     when (preview) {
         RadioPreviewState.Hidden, RadioPreviewState.Unknown -> Unit
         RadioPreviewState.Loading -> Row(Modifier.padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -657,7 +662,7 @@ private fun FirstUp(preview: RadioPreviewState) {
             }
             SectionLabel(stringResource(R.string.radio_sheet_first_up), Modifier.padding(top = 20.dp, bottom = 4.dp))
             preview.songs.forEach { song ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().then(if (isTv) Modifier.tvFocusRing().focusable() else Modifier).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Cover(song.artUrl, RoundedCornerShape(6.dp), Modifier.size(44.dp))
                     Column(Modifier.padding(start = 12.dp).weight(1f)) {
                         Text(
@@ -722,6 +727,7 @@ private fun StartButton(text: String, busy: Boolean, onClick: () -> Unit, modifi
             .height(56.dp)
             .clip(CircleShape)
             .background(on)
+            .tvFocusRing(CircleShape, ink)
             .clickable(enabled = !busy, role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {

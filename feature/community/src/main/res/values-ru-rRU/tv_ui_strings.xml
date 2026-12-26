@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_ui_77dfd2135f4d">Отмена</string>
+    <string name="tv_ui_dc953c575733">Пока нечего публиковать, сперва записать песню или составить плейлист.</string>
+    <string name="tv_ui_9ce3bd4224c8">ОК</string>
+    <string name="tv_ui_dbe3f7074caa">Опубликовать в сообществе</string>
+    <string name="tv_ui_509007cf56a9">Смотреть мои посты</string>
+    <string name="tv_ui_060317e18453">Покажите мое имя</string>
+    <string name="tv_ui_446e6f7ead78">Что ты копаешь?</string>
+    <string name="tv_ui_ccad4e7ac715">Ваши плейлисты и миксы, а затем последние песни</string>
+</resources>

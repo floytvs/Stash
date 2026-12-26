@@ -1,6 +1,10 @@
 package com.stash.feature.search
 
 import com.stash.core.ui.components.tvFocusRing
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.withFrameNanos
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -120,6 +124,15 @@ fun ArtistProfileScreen(
     // hero + Popular, i.e. off-screen on landing) so the inner rail's own
     // scroll + highlight (see AlbumsRow) is actually visible.
     val listState = rememberLazyListState()
+    val isTv = LocalContext.current.packageManager.hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+    val backFocus = remember { FocusRequester() }
+    // A concrete always-present target, rather than a group whose children may still be loading.
+    LaunchedEffect(isTv) {
+        if (isTv) {
+            withFrameNanos { }
+            runCatching { backFocus.requestFocus() }
+        }
+    }
     val focus = remember(state.focusAlbum, state.albums, state.singles) {
         findAlbumFocus(state.focusAlbum, state.albums, state.singles)
     }
@@ -292,6 +305,7 @@ fun ArtistProfileScreen(
                 .align(Alignment.TopStart)
                 .padding(start = 12.dp, top = statusBarTop + 8.dp)
                 .size(40.dp)
+                .then(if (isTv) Modifier.focusRequester(backFocus) else Modifier)
                 .tvFocusRing(CircleShape),
         ) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {

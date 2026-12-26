@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="tidied_duplicates">
+        <item quantity="one">Tidied%d дубликат песни</item>
+        <item quantity="other">Tidied%d дублируют песни</item>
+        <item quantity="few">Tidied%d дублируют песни</item>
+        <item quantity="many">Tidied%d дублируют песни</item>
+    </plurals>
+    <plurals name="clips_downloading_again">
+        <item quantity="one">Скачать песню %d снова: она сохранилась как короткий клип</item>
+        <item quantity="other">Скачивание песен %d снова: они сохранились как короткие клипы</item>
+        <item quantity="few">Скачивание песен %d снова: они сохранились как короткие клипы</item>
+        <item quantity="many">Скачивание песен %d снова: они сохранились как короткие клипы</item>
+    </plurals>
+</resources>

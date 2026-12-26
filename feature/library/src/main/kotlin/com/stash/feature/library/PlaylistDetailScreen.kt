@@ -368,18 +368,18 @@ fun PlaylistDetailScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                "Drag ≡ to move a song",
+                                androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_38a1ce6a6c11),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = extendedColors.textTertiary,
                                 modifier = Modifier.weight(1f),
                             )
-                            TextButton(onClick = { viewModel.stopEditOrder() }) { Text("Done") }
+                            TextButton(onClick = { viewModel.stopEditOrder() }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_e9b450d14bc2)) }
                         }
                     }
                 } else if (!savedAlbum && !selection.isActive && state.searchQuery.isEmpty() && state.tracks.size >= 2) {
                     item(key = "order-edit") {
                         Box(Modifier.fillMaxWidth().padding(end = 8.dp), contentAlignment = Alignment.CenterEnd) {
-                            TextButton(onClick = { selection.clear(); viewModel.startEditOrder() }) { Text("Edit order") }
+                            TextButton(onClick = { selection.clear(); viewModel.startEditOrder() }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_3f121475bfb2)) }
                         }
                     }
                 }
@@ -394,7 +394,7 @@ fun PlaylistDetailScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "No matching songs",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_6642d8e885e7),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -418,12 +418,12 @@ fun PlaylistDetailScreen(
                             ) {
                                 CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                                 Text(
-                                    text = "Building your mix…",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_46f50d6dc4ef),
                                     style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Text(
-                                    text = "Finding fresh tracks from your genres — this can take a moment.",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_99c04db140c3),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -440,12 +440,12 @@ fun PlaylistDetailScreen(
                                 verticalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
                                 Text(
-                                    text = "Couldn't find tracks",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_39fcb872affc),
                                     style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.onSurface,
                                 )
                                 Text(
-                                    text = "Try editing this mix with different genres or moods.",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_1aa5f948a188),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -808,11 +808,11 @@ fun PlaylistDetailScreen(
                             Spacer(modifier = Modifier.width(4.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Also block this song from future syncs",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_b49544007e22),
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
                                 Text(
-                                    text = "Blocked songs never re-download. Unblock in Settings later.",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_2c5fac888d1e),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -835,7 +835,7 @@ fun PlaylistDetailScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { trackToDelete = null }) { Text("Cancel") }
+                TextButton(onClick = { trackToDelete = null }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) }
             },
         )
     }
@@ -879,11 +879,11 @@ fun PlaylistDetailScreen(
                             Spacer(modifier = Modifier.width(4.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "Also block these songs from future syncs",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_9b256cad1e23),
                                     style = MaterialTheme.typography.bodyMedium,
                                 )
                                 Text(
-                                    text = "Blocked songs never re-download. Unblock in Settings later.",
+                                    text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_2c5fac888d1e),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -907,7 +907,7 @@ fun PlaylistDetailScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showBatchDelete = false }) { Text("Cancel") }
+                TextButton(onClick = { showBatchDelete = false }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) }
             },
         )
     }
@@ -917,11 +917,11 @@ fun PlaylistDetailScreen(
         AlertDialog(
             onDismissRequest = { confirmResetOrder = false },
             title = { Text("$label?") },
-            text = { Text("Your order for this playlist is replaced. Songs keep downloading and playing as before.") },
+            text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_5aa5d3d2f096)) },
             confirmButton = {
-                TextButton(onClick = { confirmResetOrder = false; viewModel.resetOrder() }) { Text("Replace") }
+                TextButton(onClick = { confirmResetOrder = false; viewModel.resetOrder() }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_a7cf7b25a703)) }
             },
-            dismissButton = { TextButton(onClick = { confirmResetOrder = false }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { confirmResetOrder = false }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_77dfd2135f4d)) } },
         )
     }
 
@@ -1279,6 +1279,6 @@ private fun DownloadButton(
     }
     if (state.stalled) {
         Spacer(Modifier.width(8.dp))
-        TextButton(onClick = onTurnOff) { Text("Turn off", style = MaterialTheme.typography.labelLarge) }
+        TextButton(onClick = onTurnOff) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_8807c2b3fd0f), style = MaterialTheme.typography.labelLarge) }
     }
 }

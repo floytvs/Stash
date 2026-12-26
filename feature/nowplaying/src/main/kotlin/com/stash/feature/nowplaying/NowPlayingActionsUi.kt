@@ -618,7 +618,7 @@ private fun PinEditor(
             if (pinned.isEmpty()) {
                 item(key = "empty") {
                     Text(
-                        text = "Nothing pinned. The top bar keeps just the menu button.",
+                        text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_71821cb0dcdc),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.animateItem().padding(horizontal = 20.dp, vertical = 14.dp),
@@ -658,7 +658,7 @@ private fun PinEditor(
             if (pins != NowPlayingAction.DefaultPins) {
                 item(key = "reset") {
                     Box(Modifier.fillMaxWidth().animateItem().padding(top = 8.dp), contentAlignment = Alignment.Center) {
-                        TextButton(onClick = onResetPins) { Text("Reset to Radio and Queue") }
+                        TextButton(onClick = onResetPins) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_857710614f86)) }
                     }
                 }
             }

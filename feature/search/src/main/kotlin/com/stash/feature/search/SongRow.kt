@@ -383,19 +383,19 @@ fun SearchTrackMenu(
             )
             if (role.canQueue) {
                 DropdownMenuItem(
-                    text = { Text("Add to queue") },
+                    text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_69b498ddb194)) },
                     leadingIcon = { Icon(Icons.Default.PlaylistAdd, contentDescription = null) },
                     onClick = { menuOpen = false; onAddToQueue() },
                 )
             }
             DropdownMenuItem(
-                text = { Text("Add to playlist") },
+                text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_3e241e3cc63e)) },
                 leadingIcon = { Icon(Icons.Default.PlaylistAddCheck, contentDescription = null) },
                 onClick = { menuOpen = false; onAddToPlaylist() },
             )
             if (role == com.stash.core.ui.components.ListenTogetherRole.NONE) {
                 DropdownMenuItem(
-                    text = { Text("Start radio") },
+                    text = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.search.R.string.tv_ui_2348aabbbb8f)) },
                     leadingIcon = { Icon(com.stash.core.ui.icons.RadioSignal.Icon, contentDescription = null) },
                     onClick = { menuOpen = false; onStartRadio() },
                 )

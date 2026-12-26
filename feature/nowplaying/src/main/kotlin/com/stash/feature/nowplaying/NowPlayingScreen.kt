@@ -859,7 +859,7 @@ fun NowPlayingScreen(
     if (confirmEndTogether) {
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmEndTogether = false },
-            title = { Text("End the session for everyone?") },
+            title = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_83443e8d3826)) },
             text = {
                 val others = (room?.members?.size ?: 1) - 1
                 Text(if (others == 1) "The person listening with you will be dropped." else "The $others people listening with you will be dropped.")
@@ -868,10 +868,10 @@ fun NowPlayingScreen(
                 androidx.compose.material3.TextButton(
                     onClick = { together.end(); confirmEndTogether = false },
                     colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                ) { Text("End") }
+                ) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_a2bb9d34b8a1)) }
             },
             dismissButton = {
-                androidx.compose.material3.TextButton(onClick = { confirmEndTogether = false }) { Text("Cancel") }
+                androidx.compose.material3.TextButton(onClick = { confirmEndTogether = false }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_77dfd2135f4d)) }
             },
         )
     }
@@ -880,13 +880,13 @@ fun NowPlayingScreen(
         val nextHost = room?.members?.filter { it.id != room.myId }?.minByOrNull { it.joinedAt }?.name ?: "Someone"
         androidx.compose.material3.AlertDialog(
             onDismissRequest = { confirmLeaveTogether = false },
-            title = { Text("Leave the session?") },
+            title = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_f9395c6ced70)) },
             text = { Text("$nextHost will host, and the music keeps playing for everyone else.") },
             confirmButton = {
-                androidx.compose.material3.TextButton(onClick = { together.leave(); confirmLeaveTogether = false }) { Text("Leave") }
+                androidx.compose.material3.TextButton(onClick = { together.leave(); confirmLeaveTogether = false }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_7e3520a97331)) }
             },
             dismissButton = {
-                androidx.compose.material3.TextButton(onClick = { confirmLeaveTogether = false }) { Text("Cancel") }
+                androidx.compose.material3.TextButton(onClick = { confirmLeaveTogether = false }) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_77dfd2135f4d)) }
             },
         )
     }
@@ -1082,7 +1082,7 @@ fun NowPlayingScreen(
             },
             dismissButton = {
                 androidx.compose.material3.TextButton(onClick = { pendingWrongMatchDelete = null }) {
-                    androidx.compose.material3.Text("Cancel")
+                    androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_77dfd2135f4d))
                 }
             },
         )
@@ -1092,7 +1092,7 @@ fun NowPlayingScreen(
             onDismissRequest = { showWrongMatchDialog = false },
             title = {
                 androidx.compose.material3.Text(
-                    text = "What's wrong with this song?",
+                    text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_9b6a2866ed19),
                     style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
                     fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
                 )
@@ -1117,7 +1117,7 @@ fun NowPlayingScreen(
                             },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            androidx.compose.material3.Text("Find in FLAC")
+                            androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_795db2b2866d))
                         }
                     }
                     androidx.compose.material3.OutlinedButton(
@@ -1127,7 +1127,7 @@ fun NowPlayingScreen(
                         },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        androidx.compose.material3.Text("Find a better match")
+                        androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_3b2e66fd43f8))
                     }
                     // Both deletes confirm first (pendingWrongMatchDelete below), as deletes do
                     // elsewhere: "Delete from library" looked exactly like the harmless option
@@ -1142,7 +1142,7 @@ fun NowPlayingScreen(
                             contentColor = androidx.compose.material3.MaterialTheme.colorScheme.error,
                         ),
                     ) {
-                        androidx.compose.material3.Text("Delete from library")
+                        androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_414ae70bccd8))
                     }
                     androidx.compose.material3.Button(
                         onClick = {
@@ -1154,7 +1154,7 @@ fun NowPlayingScreen(
                             containerColor = androidx.compose.material3.MaterialTheme.colorScheme.error,
                         ),
                     ) {
-                        androidx.compose.material3.Text("Delete and block forever")
+                        androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_1a6ada18859e))
                     }
                 }
             },
@@ -1162,7 +1162,7 @@ fun NowPlayingScreen(
                 androidx.compose.material3.TextButton(
                     onClick = { showWrongMatchDialog = false },
                 ) {
-                    androidx.compose.material3.Text("Cancel")
+                    androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_77dfd2135f4d))
                 }
             },
         )
@@ -2608,7 +2608,7 @@ private fun SleepTimerSheet(
                 .padding(bottom = 36.dp),
         ) {
             Text(
-                text = "Sleep Timer",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_ef29989e4d9e),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 modifier = Modifier
                     .padding(bottom = 20.dp)
@@ -2632,7 +2632,7 @@ private fun SleepTimerSheet(
                     )
                 }
                 SleepTimerController.State.EndOfTrack -> Text(
-                    text = "End of track: music pauses when this song ends",
+                    text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_ba7999dc3136),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.padding(bottom = 12.dp),
@@ -2674,12 +2674,12 @@ private fun CustomSleepTimerDialog(
     val parsedMinutes = minutesText.toIntOrNull()
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Custom sleep timer") },
+        title = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_90ea0446c218)) },
         text = {
             androidx.compose.material3.OutlinedTextField(
                 value = minutesText,
                 onValueChange = { if (it.all(Char::isDigit)) minutesText = it },
-                label = { Text("Minutes") },
+                label = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_092f99ea11a3)) },
                 singleLine = true,
                 keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(
                     keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
@@ -2691,11 +2691,11 @@ private fun CustomSleepTimerDialog(
                 onClick = { parsedMinutes?.let(onConfirm) },
                 enabled = parsedMinutes != null && parsedMinutes > 0,
             ) {
-                Text("Start")
+                Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_952f375412e8))
             }
         },
         dismissButton = {
-            androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Cancel") }
+            androidx.compose.material3.TextButton(onClick = onDismiss) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_77dfd2135f4d)) }
         },
     )
 }
@@ -2736,7 +2736,7 @@ private fun SpeedSheet(
                 .padding(bottom = 36.dp),
         ) {
             Text(
-                text = "Playback speed",
+                text = androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_6ff42b75c926),
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                 modifier = Modifier
                     .padding(bottom = 4.dp)
@@ -2971,7 +2971,7 @@ private fun CustomSpeedDialog(
     val valid = parsed != null
     androidx.compose.material3.AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Custom speed") },
+        title = { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_6dc96dda7778)) },
         text = {
             androidx.compose.material3.OutlinedTextField(
                 value = text,
@@ -2986,9 +2986,9 @@ private fun CustomSpeedDialog(
             )
         },
         confirmButton = {
-            TextButton(onClick = { parsed?.let(onConfirm) }, enabled = valid) { Text("Set") }
+            TextButton(onClick = { parsed?.let(onConfirm) }, enabled = valid) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_448ab73ba1c2)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(androidx.compose.ui.res.stringResource(com.stash.feature.nowplaying.R.string.tv_ui_77dfd2135f4d)) } },
     )
 }
 

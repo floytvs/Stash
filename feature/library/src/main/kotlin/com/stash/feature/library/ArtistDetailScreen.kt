@@ -202,7 +202,7 @@ fun ArtistDetailScreen(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "No matching songs",
+                                text = androidx.compose.ui.res.stringResource(com.stash.feature.library.R.string.tv_ui_6642d8e885e7),
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

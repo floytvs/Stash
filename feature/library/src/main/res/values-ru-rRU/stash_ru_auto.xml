@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <plurals name="library_genre_looking_up">
+        <item quantity="one">Все еще смотришь на жанр художника %1$d. Он становится на свои места, когда приходит.</item>
+        <item quantity="other">Все еще ищет жанры для художников %1$d. Они движутся на место по мере их прибытия.</item>
+        <item quantity="few">Все еще ищет жанры для художников %1$d. Они движутся на место по мере их прибытия.</item>
+        <item quantity="many">Все еще ищет жанры для художников %1$d. Они движутся на место по мере их прибытия.</item>
+    </plurals>
+    <plurals name="library_genre_header_description">
+        <item quantity="one">%1$s, песня %2$d</item>
+        <item quantity="other">%1$s, песни %2$d</item>
+        <item quantity="few">%1$s, песни %2$d</item>
+        <item quantity="many">%1$s, песни %2$d</item>
+    </plurals>
+</resources>

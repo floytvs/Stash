@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_ui_6b21fb791ac0">About</string>
+    <string name="tv_ui_11ef20db8515">Back to today</string>
+    <string name="tv_ui_6ff51b2f43cb">Busiest day</string>
+    <string name="tv_ui_77dfd2135f4d">Cancel</string>
+    <string name="tv_ui_4bd7924000d0">Couldn\'t load older listens</string>
+    <string name="tv_ui_90ccd6497400">History</string>
+    <string name="tv_ui_6ff99c58723f">History is paused</string>
+    <string name="tv_ui_526cb7425ab8">Less</string>
+    <string name="tv_ui_4bab2d8fe13f">More</string>
+    <string name="tv_ui_8dddebed8f1e">Most played that day</string>
+    <string name="tv_ui_2a7a6b368175">New listens aren\'t saved or scrobbled.</string>
+    <string name="tv_ui_5b8c4c98d013">Nothing heard in this period yet.</string>
+    <string name="tv_ui_9ca8d470e49d">Play this day</string>
+    <string name="tv_ui_ecbffcdfade8">Play your top songs</string>
+    <string name="tv_ui_e963907dac5c">Remove</string>
+    <string name="tv_ui_d95f5e919a00">Remove this day</string>
+    <string name="tv_ui_b3bd0b5a7049">Resume</string>
+    <string name="tv_ui_9f5cd8a2e880">Retry</string>
+    <string name="tv_ui_2941c5ce61f1">See all</string>
+    <string name="tv_ui_da7335c8ed0f">Some listening time is estimated from song length.</string>
+    <string name="tv_ui_60cca87f0290">Tap a day to jump to it</string>
+    <string name="tv_ui_e7762c9898dd">Time listened</string>
+    <string name="tv_ui_60a9b35958fc">Which song did you play the most?</string>
+    <string name="tv_ui_31333cdfb4e8">Your history starts here</string>
+    <string name="tv_ui_0c5d16ef0e10">days in a row</string>
+    <string name="tv_ui_744da795efe1">times in one day.</string>
+    <string name="tv_ui_11a572aecafb">times.</string>
+</resources>

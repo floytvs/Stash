@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="tv_lyrics_try_again">Try again</string>
+    <string name="tv_lyrics_options">Lyrics options</string>
+    <string name="tv_lyrics_sync_offset">Sync offset</string>
+    <string name="tv_lyrics_live_line">Live line on cover</string>
+    <string name="tv_lyrics_adjust_sync">Adjust sync</string>
+    <string name="tv_lyrics_sync_explain">Positive delays lyrics, negative shows them earlier.</string>
+    <string name="tv_lyrics_further">Further out:</string>
+    <string name="tv_lyrics_seconds">Seconds</string>
+    <string name="tv_lyrics_set">Set</string>
+    <string name="tv_lyrics_reset">Reset to 0</string>
+    <string name="tv_lyrics_done">Done</string>
+    <string name="tv_lyrics_cover">Album art, back to the cover</string>
+    <string name="tv_lyrics_apply_output">Apply to all songs on %1$s</string>
+    <string name="tv_lyrics_for_output">For all songs on %1$s</string>
+    <string name="tv_lyrics_song_offset">This song adds %1$s of its own.</string>
+    <string name="tv_lyrics_output_offset">%1$s adds %2$s to every song.</string>
+</resources>
