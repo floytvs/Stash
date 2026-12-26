@@ -51,8 +51,13 @@ fun searchSettings(
  * The index the hub searches: Your Stash's entries only when the app can open it ([yourStash]: the link is switched on in
  * this build), so a result never leads nowhere.
  */
-internal fun searchableIndex(index: List<SettingsSearchEntry>, yourStash: Boolean): List<SettingsSearchEntry> =
-    if (yourStash) index else index.filter { it.page != SettingsPage.YOUR_STASH }
+internal fun searchableIndex(
+    index: List<SettingsSearchEntry>,
+    yourStash: Boolean,
+    deviceUi: SettingsDeviceUi = SettingsDeviceUi(),
+): List<SettingsSearchEntry> = index.filter {
+    (yourStash || it.page != SettingsPage.YOUR_STASH) && deviceUi.allowsSearchKey(it.key)
+}
 
 private fun normalize(s: String): String =
     s.lowercase().replace(Regex("[^a-z0-9]+"), " ").trim()

@@ -25,6 +25,14 @@ jobs:
       - uses: ./.github/actions/setup-mornye-rust
       - name: Build test APK
         run: ./gradlew :app:assembleDebug --no-daemon -Pstash.tvArm=true -Pstash.tvAbi=${{ matrix.abi }} -Pstash.minifyDebug=true
+      - name: Check TV settings visibility and search
+        run: >-
+          ./gradlew :feature:settings:testDebugUnitTest
+          --tests 'com.stash.feature.settings.SettingsDeviceUiTest'
+          --tests 'com.stash.feature.settings.SettingsHubSummariesTest'
+          --tests 'com.stash.feature.settings.SettingsSearchTest'
+          --tests 'com.stash.feature.settings.YourStashSearchTest'
+          --no-daemon -Pstash.tvArm=true -Pstash.tvAbi=${{ matrix.abi }} -Pstash.minifyDebug=true
       - uses: actions/upload-artifact@v4
         with:
           name: Stash-TV-test-${{ matrix.abi }}

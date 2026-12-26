@@ -73,6 +73,7 @@ fun SettingsPlaybackScreen(
     // app's own flags rather than a module BuildConfig: it is the actual property we
     // care about ("is this a debuggable install"), and it needs no build-file change.
     val context = LocalContext.current
+    val deviceUi = rememberSettingsDeviceUi()
     val isDebuggableBuild = remember(context) {
         context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
     }
@@ -122,7 +123,7 @@ fun SettingsPlaybackScreen(
                             )
                         }
                     }
-                    add {
+                    if (deviceUi.showCellular) add {
                         SettingsToggleRow(
                             title = stringResource(R.string.settings_stream_on_cellular_title),
                             modifier = Modifier.settingsTarget(SettingsKey.STREAM_ON_CELLULAR),

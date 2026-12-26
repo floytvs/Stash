@@ -48,6 +48,7 @@ fun SettingsAudioQualityScreen(
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
+    val deviceUi = rememberSettingsDeviceUi()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val qbdlxExpired by viewModel.qbdlxExpired.collectAsStateWithLifecycle()
     val tidalAacFallback by viewModel.tidalAacFallback.collectAsStateWithLifecycle()
@@ -122,7 +123,7 @@ fun SettingsAudioQualityScreen(
                     onClick = { sheet = QualitySheet.WIFI },
                 )
             }
-            streaming += {
+            if (deviceUi.showCellular) streaming += {
                 SettingsValueRow(
                     title = stringResource(R.string.settings_on_cellular),
                     modifier = Modifier.settingsTarget(SettingsKey.STREAMING_ON_CELLULAR),
@@ -279,7 +280,7 @@ fun SettingsAudioQualityScreen(
             onSelect = viewModel::onStreamingWifiTierChanged,
             onDismiss = dismiss,
         )
-        QualitySheet.CELLULAR -> SettingsChoiceSheet(
+        QualitySheet.CELLULAR -> if (deviceUi.showCellular) SettingsChoiceSheet(
             title = stringResource(R.string.settings_streaming_on_cellular_title),
             choices = tiers,
             selected = uiState.streamingCellularTier,

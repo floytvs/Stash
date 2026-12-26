@@ -237,6 +237,7 @@ fun SettingsLibraryStorageScreen(
 
     SettingsScaffold(title = stringResource(R.string.settings_library_storage_title), onBack = onBack, modifier = modifier) {
         val context = LocalContext.current
+        val deviceUi = rememberSettingsDeviceUi()
         val contentResolver = context.contentResolver
         // Tracks what action the user intended when they tapped the folder
         // picker. "SetOnly" = redirect new downloads; "SetAndMove" = also start
@@ -756,7 +757,7 @@ fun SettingsLibraryStorageScreen(
         }
 
         // Send to computer: the downloads copied where a computer finds them over USB, for Stash for desktop.
-        storageRows += {
+        if (deviceUi.showPhoneUsbExport) storageRows += {
             Column(modifier = Modifier.settingsTarget(SettingsKey.SEND_TO_COMPUTER).padding(horizontal = SettingsRowPadH, vertical = SettingsRowPadV)) {
                 SendToComputerSection()
             }

@@ -77,6 +77,7 @@ fun SettingsHubScreen(
     // This module has no BuildConfig; read the version name from the package
     // manager exactly as the legacy SettingsScreen does, with the same fallback.
     val context = LocalContext.current
+    val deviceUi = rememberSettingsDeviceUi()
     val versionName = remember(context) {
         runCatching {
             context.packageManager.getPackageInfo(context.packageName, 0).versionName
@@ -93,12 +94,14 @@ fun SettingsHubScreen(
         if (listenBrainz is com.stash.feature.settings.components.ListenBrainzState.Connected) add("ListenBrainz")
         cloudAccounts.map { it.account.provider.displayName }.distinct().forEach(::add)
     }
-    val summaries = settingsHubSummaries(uiState, versionName, streamingEnabled, streamOnCellular, otherAccounts, context.resources)
+    val summaries = settingsHubSummaries(uiState, versionName, streamingEnabled, streamOnCellular, otherAccounts, context.resources, showCellular = deviceUi.showCellular)
     val addonsHub: com.stash.feature.settings.addons.AddonsHubViewModel = hiltViewModel()
     val addonRows by addonsHub.rows.collectAsStateWithLifecycle()
 
     var searchQuery by remember { mutableStateOf("") }
-    val searchIndex = remember(context) { searchableIndex(settingsSearchIndex(context), yourStash = onOpenYourStash != null) }
+    val searchIndex = remember(context, deviceUi, onOpenYourStash != null) {
+        searchableIndex(settingsSearchIndex(context), yourStash = onOpenYourStash != null, deviceUi = deviceUi)
+    }
     val pageTitles = remember(context) {
         mapOf(
             SettingsPage.PLAYBACK to context.getString(R.string.settings_playback_title),

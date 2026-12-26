@@ -87,6 +87,7 @@ fun SettingsAppearanceScreen(
     // Dragging only moves the draft: committing live would lay the whole app out again under the
     // finger. The store gets the value once, on release (or Reset).
     var draftScale by remember(uiScale, maxScale) { mutableFloatStateOf(minOf(uiScale, maxScale)) }
+    val deviceUi = rememberSettingsDeviceUi()
     val fullArtZoom by viewModel.fullArtZoom.collectAsStateWithLifecycle()
     val fullArtPan by viewModel.fullArtPan.collectAsStateWithLifecycle()
     val discogsArt by viewModel.discogsArt.collectAsStateWithLifecycle()
@@ -270,7 +271,7 @@ fun SettingsAppearanceScreen(
         // each page pans across what the screen can't show, and what it melts into.
         SettingsSectionLabel(stringResource(R.string.settings_full_art_section))
         val fullArt = mutableListOf<@Composable () -> Unit>()
-        fullArt += {
+        if (deviceUi.showFullArtCrop) fullArt += {
             SettingsSliderRow(
                 title = stringResource(R.string.settings_full_art_zoom_title),
                 valueLabel = String.format(java.util.Locale.US, "%.1fx", draftZoom),
@@ -287,7 +288,7 @@ fun SettingsAppearanceScreen(
                 resetEnabled = draftZoom != NowPlayingPreference.FULL_ART_ZOOM_DEFAULT,
             )
         }
-        fullArt += {
+        if (deviceUi.showFullArtCrop) fullArt += {
             LabeledSegmented(
                 title = stringResource(R.string.settings_full_art_pan_title),
                 subtitle = stringResource(R.string.settings_full_art_pan_subtitle),

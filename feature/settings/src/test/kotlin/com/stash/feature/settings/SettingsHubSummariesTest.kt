@@ -34,7 +34,11 @@ class SettingsHubSummariesTest {
         streamingEnabled: Boolean = true,
         streamOnCellular: Boolean = false,
         otherAccounts: List<String> = emptyList(),
-    ) = settingsHubSummaries(state, versionName, streamingEnabled, streamOnCellular, otherAccounts, res)
+        showCellular: Boolean = true,
+    ) = settingsHubSummaries(
+        state, versionName, streamingEnabled, streamOnCellular, otherAccounts, res,
+        showCellular = showCellular,
+    )
 
     // --- playback ---------------------------------------------------------
 
@@ -56,6 +60,13 @@ class SettingsHubSummariesTest {
             streamOnCellular = true,
         )
         assertEquals("Offline · Cellular on", s.playback)
+    }
+
+    @Test fun `TV without cellular controls has online and offline summaries without cellular status`() {
+        val s = summaries(SettingsUiState(), streamingEnabled = true, showCellular = false)
+        assertEquals("Online", s.playback)
+        val offline = summaries(SettingsUiState(), streamingEnabled = false, streamOnCellular = true, showCellular = false)
+        assertEquals("Offline", offline.playback)
     }
 
     // --- audioQuality -----------------------------------------------------

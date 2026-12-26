@@ -32,10 +32,11 @@ fun settingsHubSummaries(
     /** Connected accounts that live outside [SettingsUiState] (ListenBrainz, cloud storage). */
     otherAccounts: List<String> = emptyList(),
     res: Resources,
+    showCellular: Boolean = true,
 ): HubSummaries {
     val mode = if (streamingEnabled) res.getString(R.string.settings_mode_online) else res.getString(R.string.settings_mode_offline)
     val cellular = if (streamOnCellular) res.getString(R.string.settings_summary_cellular_on) else res.getString(R.string.settings_summary_cellular_off)
-    val playback = "$mode · $cellular"
+    val playback = if (showCellular) "$mode · $cellular" else mode
 
     // What downloads save (Download quality); streaming's Lossless switch is inside the screen.
     val audioQuality = when (state.downloadMode) {
