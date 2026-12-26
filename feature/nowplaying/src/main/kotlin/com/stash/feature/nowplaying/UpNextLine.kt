@@ -1,6 +1,6 @@
 package com.stash.feature.nowplaying
 
-import androidx.compose.foundation.clickable
+import com.stash.feature.nowplaying.ui.npTextTarget
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -59,7 +59,7 @@ internal fun UpNextLine(
             .fillMaxWidth()
             .height(height)
             .clip(RoundedCornerShape(12.dp))
-            .clickable(role = Role.Button, onClick = onOpen)
+            .npTextTarget(role = Role.Button, padContent = false, onClick = onOpen)
             .semantics { contentDescription = description }
             .padding(horizontal = spacing.upNextSidePadding.dp),
         contentAlignment = Alignment.Center,

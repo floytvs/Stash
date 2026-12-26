@@ -101,6 +101,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.ColorPainter
 import androidx.compose.ui.layout.ContentScale
+import com.stash.feature.nowplaying.ui.npTextTarget
+import com.stash.feature.nowplaying.ui.rememberNpTv
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -2033,11 +2035,12 @@ private fun TrackInfoBlock(
     sideButton: (@Composable (Modifier) -> Unit)?,
     sideCaption: Boolean = false,
 ) {
-    val tapToArtist = if (track != null) {
-        Modifier.clickable(enabled = !resolvingArtist) { onTrackInfoTapped() }
-    } else {
-        Modifier
-    }
+    val titleTap = if (track != null) {
+        Modifier.npTextTarget(enabled = !resolvingArtist, onClick = onTrackInfoTapped)
+    } else Modifier
+    val artistTap = if (track != null) {
+        Modifier.npTextTarget(enabled = !resolvingArtist, onClick = onTrackInfoTapped)
+    } else Modifier
     // Like heart — beside the title. The track's other actions live in the top row (pinned) or the
     // ⋮ menu. None for an All Songs file (no library row).
     val chromeNow = com.stash.core.ui.ambient.LocalAlbumChrome.current
@@ -2064,7 +2067,7 @@ private fun TrackInfoBlock(
     Column(modifier = Modifier.fillMaxWidth()) {
         if (alignStart) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TitleLine(track, resolvingArtist, alignStart = true, modifier = Modifier.weight(1f).then(tapToArtist))
+                TitleLine(track, resolvingArtist, alignStart = true, modifier = Modifier.weight(1f).then(titleTap))
                 if (showsSide) sideButton?.invoke(Modifier.padding(start = sideGap))
                 heart?.invoke(Modifier.padding(start = sideGap))
             }
@@ -2074,7 +2077,7 @@ private fun TrackInfoBlock(
                     track,
                     resolvingArtist,
                     alignStart = false,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = centeredInset).then(tapToArtist),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = centeredInset).then(titleTap),
                 )
                 // The side button at the leading edge, mirroring the heart at the trailing one
                 // (the sleep timer accented while armed, its time left under the moon).
@@ -2097,7 +2100,7 @@ private fun TrackInfoBlock(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(start = if (alignStart) 0.dp else captionRoom, end = captionRoom)
-                .then(tapToArtist),
+                .then(artistTap),
         )
     }
 }
@@ -2170,6 +2173,8 @@ private fun ArtistLine(
     // remember the split — this Text recomposes with every
     // player-state change.
     val displayArtist = remember(track) { track?.shownArtist?.primaryArtist() }
+    val tv = rememberNpTv()
+    val still = com.stash.feature.nowplaying.ui.rememberNpLoopsStill()
     val spacing = com.stash.feature.nowplaying.ui.LocalNpSpacing.current
     Text(
         text = buildString {
@@ -2183,11 +2188,12 @@ private fun ArtistLine(
         },
         // Its own size, line height (applied to this one line) and tracking (NpSpacingDefaults).
         style = androidx.compose.material3.LocalTextStyle.current.merge(spacing.artistStyle()),
-        color = npInk().copy(alpha = 0.7f),
+        color = npInk().copy(alpha = if (tv) 0.9f else 0.7f),
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        softWrap = !tv,
+        overflow = if (tv && !still) TextOverflow.Clip else TextOverflow.Ellipsis,
         textAlign = if (alignStart) TextAlign.Start else TextAlign.Center,
-        modifier = modifier,
+        modifier = if (tv) modifier.marqueeWhileShown() else modifier,
     )
 }
 
@@ -2537,8 +2543,9 @@ private fun QualityLine(
     onClick: (() -> Unit)? = null,
     alignStart: Boolean = false,
 ) {
+    val inkAlpha = if (rememberNpTv()) 0.75f else 0.5f
     val tap = if (onClick != null) {
-        Modifier.clickable(onClickLabel = "Show signal path", onClick = onClick)
+        Modifier.npTextTarget(onClickLabel = "Show signal path", onClick = onClick)
     } else {
         Modifier
     }
@@ -2558,7 +2565,7 @@ private fun QualityLine(
             Text(
                 text = qualityText,
                 style = MaterialTheme.typography.bodySmall,
-                color = npInk().copy(alpha = 0.5f),
+                color = npInk().copy(alpha = inkAlpha),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -2567,7 +2574,7 @@ private fun QualityLine(
         Text(
             text = qualityText,
             style = MaterialTheme.typography.bodySmall,
-            color = npInk().copy(alpha = 0.5f),
+            color = npInk().copy(alpha = inkAlpha),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = if (alignStart) TextAlign.Start else TextAlign.Center,

@@ -67,6 +67,26 @@ internal fun coverCrop(pageW: Float, pageH: Float, boxW: Float, boxH: Float): Re
     return Rect(left, top, left + w, top + h)
 }
 
+/** Keep the whole page visible in the TV's left pane, separate from readable controls. */
+internal fun tvFullArtBox(viewW: Float, viewH: Float, origin: Rect?): Rect {
+    val left = viewW * 0.015f
+    val edge = min(viewW * 0.46f, (origin?.right ?: viewW * 0.43f) + viewW * 0.025f)
+    val side = min(edge - left, viewH * 0.82f).coerceAtLeast(1f)
+    val centerY = origin?.let { it.top + it.height * 0.5f } ?: viewH * 0.54f
+    val top = (centerY - side * 0.5f).coerceIn(viewH * 0.08f, max(viewH * 0.08f, viewH - side - viewH * 0.03f))
+    return Rect(left, top, left + side, top + side)
+}
+
+/** Fit rather than crop: a landscape booklet page or portrait cover stays intact. */
+internal fun fitArt(pageW: Float, pageH: Float, boxW: Float, boxH: Float): Rect {
+    val scale = min(boxW / pageW, boxH / pageH)
+    val w = pageW * scale
+    val h = pageH * scale
+    val left = (boxW - w) / 2f
+    val top = (boxH - h) / 2f
+    return Rect(left, top, left + w, top + h)
+}
+
 /**
  * The art's box in full art on a [viewW] x [viewH] screen at [zoom] (a square cover that many
  * screen widths across): as tall as that square, up to [FULL_ART_MAX_HEIGHT] of the screen. The

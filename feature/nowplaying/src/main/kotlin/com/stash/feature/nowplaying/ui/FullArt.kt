@@ -515,6 +515,7 @@ internal fun FullArtLayer(
     // Growing out and the art's fade are one-shot transitions: they snap only with "Remove
     // animations". The cycle (the frame loop, pans and page fades) is a loop: it also stands still
     // under Battery Saver.
+    val tvLandscape = rememberNpTv()
     val reducedMotion = rememberNpReducedMotion()
     val loopsStill = rememberNpLoopsStill()
     val target = active && visible && pages.isNotEmpty()
@@ -555,7 +556,7 @@ internal fun FullArtLayer(
     val currentPages by rememberUpdatedState(pages)
     val currentSchedule by rememberUpdatedState(schedule)
     // Nothing to pan with Full art pan off, or with lyrics up over the (invisible) art.
-    val pans = panDpPerS > 0f && artShown
+    val pans = !tvLandscape && panDpPerS > 0f && artShown
     val currentPans by rememberUpdatedState(pans)
 
     // Opened (or reopened with the sheet): the page the square art was showing.
@@ -632,7 +633,7 @@ internal fun FullArtLayer(
                 .fillMaxSize()
                 .graphicsLayer {
                     alpha = state.grow.value
-                    renderEffect = if (!solidBlend && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    renderEffect = if (!tvLandscape && !solidBlend && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         BlurEffect(blur, blur, TileMode.Clamp)
                     } else {
                         null
@@ -651,6 +652,12 @@ internal fun FullArtLayer(
                             drawPage(page.small, crop, alpha)
                         }
                     }
+                    if (tvLandscape) drawRect(Brush.horizontalGradient(
+                        0f to Color.Black.copy(alpha = 0.24f),
+                        0.28f to Color.Black.copy(alpha = 0.30f),
+                        0.43f to Color.Black.copy(alpha = 0.78f),
+                        1f to Color.Black.copy(alpha = 0.86f),
+                    ))
                 },
         )
 
@@ -668,15 +675,16 @@ internal fun FullArtLayer(
                     }
                 }
                 .graphicsLayer {
-                    compositingStrategy = CompositingStrategy.Offscreen
+                    compositingStrategy = if (tvLandscape) CompositingStrategy.Auto else CompositingStrategy.Offscreen
                     alpha = artAlpha.value
                 }
                 .drawBehind {
                     val t = state.grow.value
-                    val (full, extraZoom) = fullArtBox(size.width, size.height, zoom)
-                    val from = origin()?.translate(-layerOrigin) ?: full
+                    val original = origin()?.translate(-layerOrigin)
+                    val (full, extraZoom) = if (tvLandscape) tvFullArtBox(size.width, size.height, original) to 1f else fullArtBox(size.width, size.height, zoom)
+                    val from = original ?: full
                     val stage = lerpRect(from, full, t)
-                    val corner = originCornerPx * (1f - t)
+                    val corner = originCornerPx * (1f - t) + if (tvLandscape) 16.dp.toPx() * t else 0f
                     val now = state.frameMs
                     val clip = Path().apply { addRoundRect(RoundRect(stage, CornerRadius(corner))) }
                     clipPath(clip) {
@@ -687,7 +695,7 @@ internal fun FullArtLayer(
                             val w = page.image.width.toFloat()
                             val h = page.image.height.toFloat()
                             val square = coverCrop(w, h, from.width, from.height).translate(from.topLeft)
-                            val panned = panCrop(
+                            val panned = if (tvLandscape) fitArt(w, h, full.width, full.height).translate(full.topLeft) else panCrop(
                                 w, h, full.width, full.height,
                                 elapsedS = if (loopsStill) 0f else (state.playMs - shown.atPlayMs) / 1000f,
                                 direction = shown.direction,
@@ -698,8 +706,8 @@ internal fun FullArtLayer(
                             drawPage(page.image, lerpRect(square, panned, t), alpha)
                         }
                     }
-                    // The foot melts away (none in the square).
-                    drawRect(
+                    // The phone art melts into the backdrop; TV keeps the complete picture.
+                    if (!tvLandscape) drawRect(
                         brush = Brush.verticalGradient(
                             0f to Color.Black,
                             ART_FADE_FROM to Color.Black,
@@ -718,7 +726,7 @@ internal fun FullArtLayer(
         // so white type reads on a white page. Deeper under a top row of small type ([topText]).
         val shadeDensity = LocalDensity.current
         val statusBarDp = with(shadeDensity) { WindowInsets.statusBars.getTop(this).toDp().value }
-        val shade = remember(statusBarDp, topText, shadeDensity.fontScale) { topShade(statusBarDp, topText, shadeDensity.fontScale) }
+        val shade = remember(statusBarDp, topText, tvLandscape, shadeDensity.fontScale) { topShade(statusBarDp, topText || tvLandscape, shadeDensity.fontScale) }
         val topBrush = remember(shade) {
             Brush.verticalGradient(*shade.stops.map { (at, dark) -> at to Color.Black.copy(alpha = dark) }.toTypedArray())
         }
@@ -729,7 +737,7 @@ internal fun FullArtLayer(
                 .graphicsLayer { alpha = state.grow.value }
                 .background(topBrush),
         )
-        Box(
+        if (!tvLandscape) Box(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer { alpha = state.grow.value }

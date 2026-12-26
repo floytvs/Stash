@@ -5,6 +5,26 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FullArtMathTest {
+    @Test fun `TV expanded art stays within the left pane`() {
+        val origin = androidx.compose.ui.geometry.Rect(32f, 200f, 792f, 960f)
+        val box = tvFullArtBox(1920f, 1080f, origin)
+        assertTrue(box.width >= origin.width)
+        assertTrue(box.right <= 1920f * 0.46f)
+        assertTrue(box.top >= 0f && box.bottom <= 1080f)
+        assertEquals(box.width, box.height, 0.01f)
+    }
+
+    @Test fun `TV cover fit preserves wide and tall pages`() {
+        val wide = fitArt(1600f, 800f, 800f, 800f)
+        assertEquals(800f, wide.width, 0.01f)
+        assertEquals(400f, wide.height, 0.01f)
+        assertEquals(200f, wide.top, 0.01f)
+        val tall = fitArt(800f, 1600f, 800f, 800f)
+        assertEquals(400f, tall.width, 0.01f)
+        assertEquals(800f, tall.height, 0.01f)
+        assertEquals(200f, tall.left, 0.01f)
+    }
+
 
     @Test fun `the song is shared evenly between the pages`() {
         // Paranoid Android, 6:23, over OK Computer OKNOTOK's ten pages: 38.3 s each, once round.
