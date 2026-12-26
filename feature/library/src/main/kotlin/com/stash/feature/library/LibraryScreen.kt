@@ -14,6 +14,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -102,6 +103,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -110,6 +112,9 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -690,6 +695,9 @@ private fun LibraryContent(
         var searchOpen by remember { mutableStateOf(searchQuery.isNotEmpty()) }
         var sortFilterOpen by remember { mutableStateOf(false) }
 
+        val isTv = androidx.compose.ui.platform.LocalContext.current.packageManager
+            .hasSystemFeature(android.content.pm.PackageManager.FEATURE_LEANBACK)
+
         // Recent-downloads rail — the scrolling leading content of the Songs
         // landing (scrolls away while the compact header + category chips stay
         // pinned). The old purple shuffle hero is gone — it duplicated the
@@ -702,6 +710,7 @@ private fun LibraryContent(
                 if (state.recentlyAdded.isNotEmpty()) {
                     RecentlyDownloadedRail(
                         tracks = state.recentlyAdded.take(12),
+                        isTv = isTv,
                         onTrackClick = onTrackClick,
                     )
                 }
@@ -962,6 +971,9 @@ private fun LibraryContent(
             val sorts = state.sorts
             HorizontalPager(
                 state = pagerState,
+                // A horizontal D-pad press navigates content on TV, not category pages.
+                // Category chips still change pages programmatically; phone swipes remain intact.
+                userScrollEnabled = !isTv,
                 modifier = Modifier.fillMaxSize(),
             ) { page ->
                 when (chipTabs[page].second) {
@@ -1088,6 +1100,7 @@ private fun ActiveFilterChip(label: String, onClear: () -> Unit) {
 @Composable
 private fun RecentlyDownloadedRail(
     tracks: List<Track>,
+    isTv: Boolean,
     onTrackClick: (Track) -> Unit,
 ) {
     Column {
@@ -1097,23 +1110,65 @@ private fun RecentlyDownloadedRail(
             color = MaterialTheme.colorScheme.secondary,
             modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 8.dp),
         )
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            items(tracks, key = { it.id }) { track ->
-                com.stash.core.ui.components.AlbumSquareCard(
-                    title = track.title,
-                    artist = track.artist,
-                    // The cover kept on the phone first, as every song row draws it: offline the URL may show nothing (#928).
-                    thumbnailUrl = track.albumArtPath ?: track.albumArtUrl,
-                    year = null,
-                    isLossless = track.fileFormat.equals("flac", ignoreCase = true),
-                    onClick = { onTrackClick(track) },
-                )
+        if (isTv) {
+            // The rail is bounded to 12 items by the caller. Keep each target
+            // composed so D-pad focus can scroll to off-screen cards without
+            // falling through to the enclosing pager or its neighboring tab.
+            val requesters = remember(tracks.map { it.id }) {
+                List(tracks.size) { FocusRequester() }
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .focusGroup()
+                    .padding(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                tracks.forEachIndexed { index, track ->
+                    key(track.id) {
+                        RecentDownloadedCard(
+                            track = track,
+                            onTrackClick = onTrackClick,
+                            modifier = Modifier
+                                .focusRequester(requesters[index])
+                                .focusProperties {
+                                    left = requesters.getOrNull(index - 1) ?: FocusRequester.Default
+                                    right = requesters.getOrNull(index + 1) ?: FocusRequester.Cancel
+                                },
+                        )
+                    }
+                }
+            }
+        } else {
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 20.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                items(tracks, key = { it.id }) { track ->
+                    RecentDownloadedCard(track = track, onTrackClick = onTrackClick)
+                }
             }
         }
     }
+}
+
+@Composable
+private fun RecentDownloadedCard(
+    track: Track,
+    onTrackClick: (Track) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    com.stash.core.ui.components.AlbumSquareCard(
+        title = track.title,
+        artist = track.artist,
+        // The locally cached cover precedes the URL for offline playback (#928).
+        thumbnailUrl = track.albumArtPath ?: track.albumArtUrl,
+        year = null,
+        modifier = modifier,
+        isLossless = track.fileFormat.equals("flac", ignoreCase = true),
+        onClick = { onTrackClick(track) },
+    )
 }
 
 // ── Liked subcategory (browse + sift likes by origin) ───────────────────────
