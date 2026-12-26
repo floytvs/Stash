@@ -1,0 +1,43 @@
+name: Publish existing Stash TV QA APK
+on:
+  push:
+    branches: [android-tv-release]
+    paths: ['.github/workflows/publish-tv-qa.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'floytvs/Stash'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Stash-TV-test-armeabi-v7a
+          path: incoming
+          repository: floytvs/Stash
+          run-id: 51992463894
+          github-token: ${{ github.token }}
+      - name: Verify and prepare exact ARM32 APK
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find incoming -type f -name '*.apk')
+          test "${#apks[@]}" -eq 1
+          mkdir -p release-files
+          cp "${apks[0]}" release-files/Stash-TV-ARM32.apk
+          unzip -tq release-files/Stash-TV-ARM32.apk
+          unzip -Z1 release-files/Stash-TV-ARM32.apk | grep -q '^lib/armeabi-v7a/'
+          tools="$(find "${ANDROID_HOME}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "${tools}/apksigner" verify --verbose --print-certs release-files/Stash-TV-ARM32.apk
+          cd release-files
+          sha256sum Stash-TV-ARM32.apk | tee SHA256SUMS.txt
+      - name: Publish public test release in the fork
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create tv-qa-20261227 release-files/* \
+            --repo floytvs/Stash \
+            --target ab0845e7c3ce494c4831c2bd10aef2d15a3a3d2c \
+            --prerelease --title "Stash TV · ARM32 test build" \
+            --notes "Unofficial Android TV QA build from the fork. Exact source: https://github.com/floytvs/Stash/tree/ab0845e7c3ce494c4831c2bd10aef2d15a3a3d2c (GPL-3.0). Built by Actions run 51992463894, not an upstream Stash release. ARMv7/32-bit. Includes the recent-downloads D-pad fix; that fix still needs physical TV testing. Test signing certificate; installation over another signature may fail. Use only sources and accounts you are authorized to access."
