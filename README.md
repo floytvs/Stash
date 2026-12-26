@@ -4,6 +4,14 @@
 
 # Stash (stashfm.app)
 
+## 📺 Stash TV — тестовая сборка Android TV
+
+[**⬇ Скачать Stash TV ARM32 (.apk)**](https://github.com/floytvs/Stash/releases/download/tv-qa-20261227/Stash-TV-ARM32.apk) · [Релиз и контрольная сумма](https://github.com/floytvs/Stash/releases/tag/tv-qa-20261227)
+
+Неофициальная QA-сборка форка для Android TV (armeabi-v7a), в частности TCL C655 / Android 12. Исправление прокрутки недавних загрузок ещё требует проверки на телевизоре; тестовая подпись может не совпадать с другой версией Stash. [Точные исходники сборки (GPL-3.0)](https://github.com/floytvs/Stash/tree/ab0845e7c3ce494c4831c2bd10aef2d15a3a3d2c).
+
+---
+
 ### your Spotify + YouTube Music library, on your phone or browser
 
 [![Latest release](https://img.shields.io/github/v/release/rawnaldclark/Stash?style=for-the-badge&labelColor=0d1117&color=8b5cf6&include_prereleases)](https://github.com/rawnaldclark/Stash/releases/latest)
